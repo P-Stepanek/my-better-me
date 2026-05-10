@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>My Better Me – Fitness Plán</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #e63946; --teal: #2a9d8f; --blue: #457b9d; --gray: #6c757d;
+    --gold: #e9c46a; --bg: #0f0f13; --card: #1a1a24; --border: #2a2a35;
+    --text: #e8e8e8; --muted: #888;
+  }
+  html { font-size: 16px; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 24px 16px 16px;
+    border-bottom: 2px solid var(--red);
+  }
+  .header-inner { max-width: 780px; margin: 0 auto; }
+  .header-eyebrow { font-size: 10px; letter-spacing: 3px; color: var(--red); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+  .header-title { font-size: clamp(20px, 5vw, 28px); font-weight: 800; color: #fff; line-height: 1.2; }
+  .header-title span.accent { color: var(--red); }
+  .header-title span.sub { color: #aaa; font-size: clamp(13px, 3vw, 16px); font-weight: 400; }
+  .header-stats { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .stat-chip { background: rgba(255,255,255,0.07); border-radius: 8px; padding: 5px 10px; font-size: 12px; }
+  .stat-chip strong { color: #fff; }
+  .stat-chip span { color: #888; margin-left: 4px; font-size: 10px; }
+
+  /* WEEK SELECTOR */
+  .week-bar { background: #111118; border-bottom: 1px solid var(--border); padding: 8px 16px; }
+  .week-bar-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; gap: 8px; overflow-x: auto; }
+  .week-btn { padding: 6px 14px; border-radius: 20px; border: 2px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .2s; }
+  .week-btn.active { border-color: var(--red); background: var(--red); color: #fff; }
+
+  /* MAIN TABS */
+  .tabs { background: #16161c; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  .tabs-inner { max-width: 780px; margin: 0 auto; display: flex; overflow-x: auto; }
+  .tab-btn { padding: 13px 16px; background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-size: 13px; font-weight: 400; cursor: pointer; white-space: nowrap; transition: all .2s; flex-shrink: 0; }
+  .tab-btn.active { border-bottom-color: var(--red); color: #fff; font-weight: 700; }
+
+  /* CONTENT */
+  .content { max-width: 780px; margin: 0 auto; padding: 20px 14px 80px; }
+  .section-title { font-size: 17px; font-weight: 800; color: #fff; border-left: 4px solid var(--red); padding-left: 12px; margin-bottom: 16px; }
+
+  /* WEEKLY SCHEDULE */
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 20px; }
+  .day-card { background: var(--card); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; border-top: 3px solid transparent; transition: transform .15s; }
+  .day-card:hover { transform: translateY(-2px); }
+  .day-card .day-name { font-size: clamp(13px, 3vw, 18px); font-weight: 800; }
+  .day-card .day-type { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+  .day-card .day-label { font-size: 9px; color: #aaa; margin-top: 4px; line-height: 1.3; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .info-card { background: var(--card); border-radius: 10px; padding: 14px 14px; border-top: 3px solid transparent; }
+  .info-card .ic-icon { font-size: 20px; margin-bottom: 6px; }
+  .info-card .ic-title { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .info-card .ic-body { font-size: 12px; color: #ccc; line-height: 1.5; }
+
+  /* HR ZONE */
+  .hr-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px; }
+  .hr-bar { position: relative; height: 26px; background: #0f0f13; border-radius: 6px; overflow: hidden; margin: 10px 0; }
+  .hr-zone { position: absolute; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; }
+  .hr-label { font-size: 13px; color: #ccc; margin-top: 4px; }
+
+  /* TRAINING TABS */
+  .t-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .t-tab { padding: 7px 13px; border-radius: 20px; border: 2px solid var(--border); background: var(--card); color: #fff; font-size: 12px; font-weight: 400; cursor: pointer; transition: all .2s; }
+  .t-tab.active { border-color: var(--red); background: var(--red); font-weight: 700; }
+
+  .t-header { border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; font-weight: 700; font-size: 14px; }
+
+  /* EXERCISE LIST */
+  .ex-list { display: grid; gap: 8px; }
+  .ex-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .ex-card-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; }
+  .ex-num { min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+  .ex-info { flex: 1; }
+  .ex-name { font-weight: 600; font-size: 13px; color: var(--text); }
+  .ex-note { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .ex-serie { border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+  .ex-chevron { color: #555; font-size: 14px; flex-shrink: 0; }
+  .ex-detail { padding: 0 14px 12px; border-top: 1px solid var(--border); }
+  .ex-detail-inner { padding-top: 10px; }
+  .ex-tech-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .ex-tech-body { font-size: 12px; color: #ccc; line-height: 1.6; }
+  .ex-yt-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; background: #c00; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700; color: #fff; text-decoration: none; }
+  .ex-yt-link:hover { background: #a00; }
+
+  .t-footer { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #aaa; line-height: 1.7; margin-top: 12px; }
+  .t-footer strong { color: var(--text); }
+
+  /* WEEK PROGRAM */
+  .week-program { margin-bottom: 20px; }
+  .week-prog-title { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .prog-grid { display: grid; gap: 6px; }
+  .prog-row { background: var(--card); border-left: 3px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 12px; }
+  .prog-row.focus { border-left-color: var(--red); }
+  .prog-row .pr-week { font-weight: 700; color: #fff; }
+  .prog-row .pr-desc { color: #aaa; margin-top: 2px; }
+
+  /* FOOD */
+  .macro-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .macro-chip { border-radius: 10px; padding: 9px 12px; flex: 1; min-width: 80px; text-align: center; }
+  .macro-val { font-size: 18px; font-weight: 800; }
+  .macro-lbl { font-size: 10px; color: #888; margin-top: 2px; }
+
+  .meal-list { display: grid; gap: 12px; }
+  .meal-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .meal-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; }
+  .meal-icon { font-size: 22px; flex-shrink: 0; }
+  .meal-meta { flex: 1; }
+  .meal-row1 { display: flex; align-items: center; gap: 8px; }
+  .meal-time { font-size: 10px; color: #888; font-weight: 600; }
+  .meal-name { font-size: 13px; font-weight: 700; }
+  .meal-desc { font-size: 12px; color: #aaa; margin-top: 2px; }
+  .meal-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .badge { border-radius: 4px; padding: 2px 5px; font-size: 10px; font-weight: 700; }
+  .meal-chevron { color: #555; font-size: 14px; flex-shrink: 0; margin-left: 4px; }
+  .meal-body { padding: 0 14px 12px; border-top: 1px solid var(--border); }
+  .ing-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 10px 0 6px; }
+  .ing-list { padding-left: 16px; }
+  .ing-list li { font-size: 12px; color: #ccc; margin-bottom: 3px; }
+  .tip-box { background: #1e2a1e; border-left: 3px solid #4caf50; border-radius: 0 6px 6px 0; padding: 7px 10px; font-size: 11px; color: #a5d6a7; margin-top: 8px; }
+
+  .shop-box { background: #1a2a1a; border: 1px solid #2a4a2a; border-radius: 12px; padding: 14px; margin-top: 16px; }
+  .shop-title { font-weight: 700; color: #4caf50; margin-bottom: 8px; font-size: 13px; }
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .shop-item { font-size: 11px; color: #ccc; line-height: 1.5; }
+
+  /* RULES */
+  .rules-list { display: grid; gap: 10px; }
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .rule-icon { font-size: 24px; flex-shrink: 0; }
+  .rule-text { font-size: 13px; color: #ddd; line-height: 1.6; }
+
+  .progress-box { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 16px; margin-top: 16px; }
+  .prog-box-title { font-weight: 700; color: #60a5fa; margin-bottom: 12px; font-size: 14px; }
+  .prog-timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pt-item { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 10px 12px; }
+  .pt-period { font-weight: 700; color: #60a5fa; font-size: 12px; }
+  .pt-desc { color: #aaa; font-size: 12px; margin-top: 3px; }
+
+  .warn-box { background: #2a1a1a; border: 1px solid var(--red); border-radius: 12px; padding: 14px; font-size: 12px; color: #ffc9c9; line-height: 1.7; margin-top: 14px; }
+
+  /* PROGRESS TRACKER TAB */
+  .tracker-section { margin-bottom: 24px; }
+  .tracker-title { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+  .weight-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .wf-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .wf-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 110px; }
+  .wf-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .wf-input { background: #0f0f13; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 14px; width: 100%; }
+  .wf-input:focus { outline: none; border-color: var(--red); }
+  .wf-btn { background: var(--red); border: none; border-radius: 8px; padding: 9px 16px; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .wf-btn:hover { background: #c0303c; }
+
+  .weight-log { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 10px; }
+  .wl-row { display: flex; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .wl-row:last-child { border-bottom: none; }
+  .wl-date { color: var(--muted); font-size: 11px; flex: 1; }
+  .wl-kg { font-weight: 700; color: var(--text); }
+  .wl-delta { font-size: 11px; margin-left: 8px; }
+  .wl-del { background: none; border: none; color: #555; cursor: pointer; font-size: 14px; margin-left: 10px; }
+
+  .chart-area { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px; }
+  .chart-svg { width: 100%; height: 140px; }
+
+  /* WORKOUT LOG */
+  .wlog-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .wlog-ex-list { display: grid; gap: 8px; margin-top: 10px; }
+  .wlog-ex { background: #0f0f13; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .wlog-ex-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .wlog-sets { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .wlog-set { display: flex; flex-direction: column; gap: 2px; }
+  .wlog-set-label { font-size: 10px; color: var(--muted); }
+  .wlog-set-input { background: var(--card); border: 1px solid #333; border-radius: 5px; padding: 4px 6px; color: var(--text); font-size: 13px; text-align: center; width: 100%; }
+  .wlog-set-input:focus { outline: none; border-color: var(--red); }
+
+  .wlog-history { margin-top: 10px; }
+  .wlog-day { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; }
+  .wlog-day-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .wlog-day-date { font-size: 12px; color: var(--muted); }
+  .wlog-day-type { font-size: 12px; font-weight: 700; color: var(--red); }
+  .wlog-day-exs { display: grid; gap: 4px; }
+  .wlog-day-ex { font-size: 11px; color: #ccc; }
+
+  /* Util */
+  .hidden { display: none; }
+  .mt8 { margin-top: 8px; }
+  .mt16 { margin-top: 16px; }
+
+  @media (max-width: 480px) {
+    .week-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .day-card { padding: 8px 4px; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .prog-timeline { grid-template-columns: 1fr; }
+    .shop-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 12px 12px; font-size: 12px; }
+    .meal-badges { display: none; }
+    .wf-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Personalizovaný program · Pavel</div>
+    <h1 class="header-title">
+      Rekomposice těla<br>
+      <span class="accent">103 → 85–90 kg</span>
+      <span class="sub"> + nárůst svalů</span>
+    </h1>
+    <div class="header-stats">
+      <div class="stat-chip"><strong>183 cm / 103 kg</strong><span>Výchozí stav</span></div>
+      <div class="stat-chip"><strong>BMI 30.8</strong><span>Nadváha</span></div>
+      <div class="stat-chip"><strong>53 let</strong><span>Věk</span></div>
+      <div class="stat-chip"><strong>~2 100 kcal</strong><span>Denní cíl</span></div>
+      <div class="stat-chip"><strong>180 g bílkovin</strong><span>Denní cíl</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK SELECTOR -->
+<div class="week-bar">
+  <div class="week-bar-inner">
+    <span style="font-size:11px;color:#888;font-weight:600;white-space:nowrap">Týden:</span>
+    <button class="week-btn active" onclick="setWeek(1,this)">Týden 1</button>
+    <button class="week-btn" onclick="setWeek(2,this)">Týden 2</button>
+    <button class="week-btn" onclick="setWeek(3,this)">Týden 3</button>
+    <button class="week-btn" onclick="setWeek(4,this)">Týden 4</button>
+  </div>
+</div>
+
+<!-- MAIN TABS -->
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="setTab('tyden',this)">📅 Plán</button>
+    <button class="tab-btn" onclick="setTab('treninky',this)">🏋️ Tréninky</button>
+    <button class="tab-btn" onclick="setTab('jidlo',this)">🥗 Jídelníček</button>
+    <button class="tab-btn" onclick="setTab('tracker',this)">📊 Pokrok</button>
+    <button class="tab-btn" onclick="setTab('pravidla',this)">📋 Pravidla</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ===== TAB: TÝDENNÍ PLÁN ===== -->
+<div id="tab-tyden">
+  <div class="section-title">Týdenní rozvrh</div>
+  <p style="color:#aaa;font-size:13px;margin-bottom:14px">Klikněte na den pro zobrazení tréninku. Tréninky se mírně liší podle zvoleného týdne.</p>
+  <div class="week-grid" id="week-grid"></div>
+  <div class="info-grid">
+    <div class="info-card" style="border-top-color:#e63946">
+      <div class="ic-icon">🏋️</div>
+      <div class="ic-title" style="color:#e63946">Posilovna 3×/týden</div>
+      <div class="ic-body">Pondělí, Středa, Pátek<br><span style="font-size:11px;color:#aaa">60–75 min, plný trénink</span></div>
+    </div>
+    <div class="info-card" style="border-top-color:#2a9d8f">
+      <div class="ic-icon">🚴</div>
+      <div class="ic-title" style="color:#2a9d8f">Kardio 2×/týden</div>
+      <div class="ic-body">Úterý, Sobota<br><span style="font-size:11px;color:#aaa">30–40 min, 65–75% max TF</span></div>
+    </div>
+    <div class="info-card" style="border-top-color:#457b9d">
+      <div class="ic-icon">🏠</div>
+      <div class="ic-title" style="color:#457b9d">Doma / aktivní</div>
+      <div class="ic-body">Čtvrtek<br><span style="font-size:11px;color:#aaa">Kliky, výpony, core</span></div>
+    </div>
+    <div class="info-card" style="border-top-color:#6c757d">
+      <div class="ic-icon">😴</div>
+      <div class="ic-title" style="color:#6c757d">Odpočinek</div>
+      <div class="ic-body">Neděle<br><span style="font-size:11px;color:#aaa">Regenerace, strečink</span></div>
+    </div>
+  </div>
+  <div class="hr-box mt16">
+    <div style="font-weight:700;color:var(--red);font-size:13px;margin-bottom:8px">📊 Cílová srdeční frekvence pro kardio</div>
+    <div class="hr-bar">
+      <div class="hr-zone" style="left:0;width:30%;background:#2a9d8f55;border-right:2px solid #2a9d8f;color:#2a9d8f">Tuk</div>
+      <div class="hr-zone" style="left:30%;width:20%;background:#e9c46a55;border-right:2px solid #e9c46a;color:#e9c46a">Aerobní</div>
+      <div class="hr-zone" style="left:50%;width:15%;background:#e6394655;border-right:2px solid #e63946;color:#e63946">Anaer.</div>
+    </div>
+    <div class="hr-label"><strong style="color:#2a9d8f">Cílová zóna:</strong> 130–145 tepů/min (tukový metabolismus) — max TF ≈ 167/min (220 − věk)</div>
+  </div>
+
+  <!-- 4-týdenní přehled -->
+  <div class="mt16">
+    <div class="section-title" style="margin-top:20px">4-týdenní cyklus progrese</div>
+    <div class="prog-grid mt8">
+      <div class="prog-row" id="prog-w1">
+        <div class="pr-week">Týden 1 – Adaptace</div>
+        <div class="pr-desc">Naučte se pohyby, lehčí váhy, 3×10–12 opak.</div>
+      </div>
+      <div class="prog-row" id="prog-w2">
+        <div class="pr-week">Týden 2 – Budování</div>
+        <div class="pr-desc">Přidejte 2,5 kg, 3×8–10 opak., kratší pauzy.</div>
+      </div>
+      <div class="prog-row" id="prog-w3">
+        <div class="pr-week">Týden 3 – Intenzita</div>
+        <div class="pr-desc">Drop-sety na poslední sérii, 4×8, maximální úsilí.</div>
+      </div>
+      <div class="prog-row" id="prog-w4">
+        <div class="pr-week">Týden 4 – Deload</div>
+        <div class="pr-desc">Snižte váhy o 20 %, 3×12 tempem — regenerace.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB: TRÉNINKY ===== -->
+<div id="tab-treninky" class="hidden">
+  <div class="section-title">Detailní plány tréninků</div>
+  <div class="t-tabs" id="t-tabs"></div>
+  <div id="t-content"></div>
+</div>
+
+<!-- ===== TAB: JÍDELNÍČEK ===== -->
+<div id="tab-jidlo" class="hidden">
+  <div class="section-title">Jídelníček – 5 jídel denně</div>
+  <div class="macro-bar">
+    <div class="macro-chip" style="background:#e6394622;border:1px solid #e6394655">
+      <div class="macro-val" style="color:#e63946">~2 100</div>
+      <div class="macro-lbl">kcal / den</div>
+    </div>
+    <div class="macro-chip" style="background:#2a9d8f22;border:1px solid #2a9d8f55">
+      <div class="macro-val" style="color:#2a9d8f">~180 g</div>
+      <div class="macro-lbl">Bílkoviny</div>
+    </div>
+    <div class="macro-chip" style="background:#e9c46a22;border:1px solid #e9c46a55">
+      <div class="macro-val" style="color:#e9c46a">~160 g</div>
+      <div class="macro-lbl">Sacharidy</div>
+    </div>
+    <div class="macro-chip" style="background:#457b9d22;border:1px solid #457b9d55">
+      <div class="macro-val" style="color:#457b9d">~55 g</div>
+      <div class="macro-lbl">Tuky</div>
+    </div>
+  </div>
+  <div class="meal-list" id="meal-list"></div>
+  <div class="shop-box mt16">
+    <div class="shop-title">🛒 Nákupní tipy – dostupné v ČR</div>
+    <div class="shop-grid">
+      <div class="shop-item">✅ Kuřecí prsa – Lidl, Kaufland</div>
+      <div class="shop-item">✅ Tvaroh 0–4 % – Madeta, Jihočeský</div>
+      <div class="shop-item">✅ Ovesné vločky – Semix, Natura</div>
+      <div class="shop-item">✅ Řecký jogurt – Fage, Milko</div>
+      <div class="shop-item">✅ Vejce – M-vajíčka, biofarmy</div>
+      <div class="shop-item">✅ Makrela/tuňák konzerva – Albert</div>
+      <div class="shop-item">✅ Losos mražený – Lidl, Kaufland</div>
+      <div class="shop-item">✅ Protein whey – MyProtein, Amix</div>
+      <div class="shop-item">✅ Celozrnný chléb – Lieken, žitný</div>
+      <div class="shop-item">✅ Arašídové máslo – bez cukru/oleje</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB: POKROK ===== -->
+<div id="tab-tracker" class="hidden">
+  <div class="section-title">Sledování pokroku</div>
+
+  <!-- Váha -->
+  <div class="tracker-section">
+    <div class="tracker-title">⚖️ Váha</div>
+    <div class="weight-form">
+      <div class="wf-row">
+        <div class="wf-group">
+          <label class="wf-label">Datum</label>
+          <input type="date" class="wf-input" id="w-date">
+        </div>
+        <div class="wf-group">
+          <label class="wf-label">Váha (kg)</label>
+          <input type="number" class="wf-input" id="w-kg" placeholder="např. 102.5" step="0.1" min="50" max="200">
+        </div>
+        <button class="wf-btn" onclick="addWeight()">Přidat</button>
+      </div>
+    </div>
+    <div class="chart-area mt8">
+      <div style="font-size:11px;color:#888;margin-bottom:6px">Graf váhy (kg)</div>
+      <svg class="chart-svg" id="weight-chart" viewBox="0 0 700 140" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="weight-log" id="weight-log">
+      <div class="wl-row" style="color:#555;justify-content:center;font-size:12px">Zatím žádná data. Přidejte první záznam výše.</div>
+    </div>
+  </div>
+
+  <!-- Tréninkový deník -->
+  <div class="tracker-section">
+    <div class="tracker-title">📓 Tréninkový deník</div>
+    <div class="wlog-form">
+      <div class="wf-row">
+        <div class="wf-group">
+          <label class="wf-label">Datum tréninku</label>
+          <input type="date" class="wf-input" id="wl-date">
+        </div>
+        <div class="wf-group">
+          <label class="wf-label">Typ tréninku</label>
+          <select class="wf-input" id="wl-type">
+            <option value="A">Posilovna A – Push</option>
+            <option value="B">Posilovna B – Pull</option>
+            <option value="C">Posilovna C – Nohy</option>
+            <option value="cardio">Kardio</option>
+            <option value="home">Doma</option>
+          </select>
+        </div>
+      </div>
+      <div class="wlog-ex-list" id="wlog-ex-inputs"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="wf-btn" onclick="saveWorkout()">💾 Uložit trénink</button>
+        <button class="wf-btn" style="background:#333" onclick="document.getElementById('wl-type').dispatchEvent(new Event('change'))">🔄 Obnovit cviky</button>
+      </div>
+    </div>
+    <div class="wlog-history mt8" id="wlog-history">
+      <div style="color:#555;font-size:12px;text-align:center;padding:12px">Zatím žádné tréninky uloženy.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB: PRAVIDLA ===== -->
+<div id="tab-pravidla" class="hidden">
+  <div class="section-title">Klíčová pravidla pro úspěch</div>
+  <div class="rules-list">
+    <div class="rule-card"><div class="rule-icon">💧</div><div class="rule-text">Pijte 3–3,5 litru vody denně. Začněte 0,5 l hned po probuzení.</div></div>
+    <div class="rule-card"><div class="rule-icon">😴</div><div class="rule-text">Spěte 7–8 hodin. Spánek je zásadní pro regeneraci a regulaci hormonů u mužů po 50.</div></div>
+    <div class="rule-card"><div class="rule-icon">📈</div><div class="rule-text">Progresivní přetížení: každé 2 týdny přidejte 2,5 kg nebo 1 opakování navíc.</div></div>
+    <div class="rule-card"><div class="rule-icon">🥚</div><div class="rule-text">Cílový příjem bílkovin: 180 g/den = cca 1,75 g/kg váhy. Bílkoviny jsou základ.</div></div>
+    <div class="rule-card"><div class="rule-icon">🚫</div><div class="rule-text">Vynechejte alkohol, sladké nápoje a ultra-zpracované potraviny.</div></div>
+    <div class="rule-card"><div class="rule-icon">⚖️</div><div class="rule-text">Vážte se 1× týdně ráno po probuzení nalačno – ne každý den. Trend je důležitější než číslo.</div></div>
+    <div class="rule-card"><div class="rule-icon">📅</div><div class="rule-text">Výsledky se dostaví za 8–12 týdnů. Vytrvejte i v týdnech bez pohybu na váze.</div></div>
+    <div class="rule-card"><div class="rule-icon">🩺</div><div class="rule-text">Při bolestech kloubů nebo páteře konzultujte fyzioterapeuta nebo lékaře.</div></div>
+  </div>
+  <div class="progress-box mt16">
+    <div class="prog-box-title">📊 Realistická očekávání</div>
+    <div class="prog-timeline">
+      <div class="pt-item"><div class="pt-period">Měsíc 1–2</div><div class="pt-desc">−2 až −3 kg, adaptace na trénink</div></div>
+      <div class="pt-item"><div class="pt-period">Měsíc 3–4</div><div class="pt-desc">Viditelný pokles tuku, zpevnění</div></div>
+      <div class="pt-item"><div class="pt-period">Měsíc 5–6</div><div class="pt-desc">−7 až −10 kg celkem, sval patrný</div></div>
+      <div class="pt-item"><div class="pt-period">Měsíc 9–12</div><div class="pt-desc">Dosažení cílové váhy 85–90 kg</div></div>
+    </div>
+  </div>
+  <div class="warn-box mt16"><strong style="color:var(--red)">⚠️ Důležité:</strong> Před zahájením intenzivního cvičebního programu v 53 letech se doporučuje konzultace s praktickým lékařem, zejména pokud máte kardiovaskulární anamnézu, problémy s klouby nebo jinými zdravotními stavy. Tento plán je obecným doporučením a nenahrazuje individuální lékařský dohled.</div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const SCHEDULE = [
+  { den: "Po", typ: "gym", typeKey: "A", label: "Posilovna A", barva: "#e63946" },
+  { den: "Út", typ: "cardio", typeKey: "cardio", label: "Kardio / Kolo", barva: "#2a9d8f" },
+  { den: "St", typ: "gym", typeKey: "B", label: "Posilovna B", barva: "#e63946" },
+  { den: "Čt", typ: "home", typeKey: "home", label: "Doma / Aktivní", barva: "#457b9d" },
+  { den: "Pá", typ: "gym", typeKey: "C", label: "Posilovna C", barva: "#e63946" },
+  { den: "So", typ: "cardio", typeKey: "cardio", label: "Kardio / Běh", barva: "#2a9d8f" },
+  { den: "Ne", typ: "rest", typeKey: null, label: "Odpočinek", barva: "#6c757d" },
+];
+
+const TYP_LABEL = { gym: "POSILOVNA", cardio: "KARDIO", home: "DOMA", rest: "ODPOČINEK" };
+
+// ============================================================
+// CVIKY – technické popisy + YouTube hledání
+// ============================================================
+const CVIKY_DETAIL = {
+  "Bench press s činkou (nakloněná lavice 30°)": {
+    tech: "Lehněte si na lavici nakloněnou 30°. Úchop o šířce ramen. Spouštějte tyč k horní části hrudníku (cca 3 cm od těla), lokty pod úhlem 45–75°. Tlačte plynule nahoru. Lopatky přitisknuté, záda lehce prohnutá.",
+    yt: "https://www.youtube.com/results?search_query=bench+press+naklon%C4%9Bn%C3%A1+lavice+technika"
+  },
+  "Tlak s činkami vsedě (ramena)": {
+    tech: "Sedněte si vzpřímeně. Činky na úrovni uší, lokty 90°. Tlačte přímo nahoru bez prohýbání zad. Neklapejte činkami nahoře. Pomalý návrat dolů (3 s).",
+    yt: "https://www.youtube.com/results?search_query=overhead+press+s+%C4%8Dinkami+vsed%C4%9B"
+  },
+  "Peck deck / Cable fly": {
+    tech: "Seďte zpříma, paže lehce pokrčené (nezamykejte lokty). Vedete pohyb obloukem zevnitř ven – jako byste objímali strom. Soustřeďte se na stisk prsních svalů, ne na ruce.",
+    yt: "https://www.youtube.com/results?search_query=peck+deck+technika"
+  },
+  "Laterální zdvihy s činkami": {
+    tech: "Stůjte mírně pokrčeni v loktech. Zdvihejte paže do stran do výšky ramen (90°). Malíček mírně výš než palec. Kontrolovaný návrat. Nepoužívejte hybnost trupu.",
+    yt: "https://www.youtube.com/results?search_query=later%C3%A1ln%C3%AD+zdvihy+ramena+technika"
+  },
+  "Tricepsové stahování kladky (přímá tyč)": {
+    tech: "Lokty přitisknuté k tělu, stálé po celou dobu. Pohyb pouze v loktech dolů. V dolní pozici stiskněte triceps. Pomalý návrat nahoru. Netahejte ramenem.",
+    yt: "https://www.youtube.com/results?search_query=triceps+pulldown+technika"
+  },
+  "Skull crushers s EZ tyčí": {
+    tech: "Lehněte na lavici. EZ tyč drží nad hrudníkem. Spouštějte tyč k čelu/za hlavu – pohyb pouze v loktech. Lokty mírně nakloněné dozadu. Výbušně zpět do startu.",
+    yt: "https://www.youtube.com/results?search_query=skull+crushers+technika"
+  },
+  "Výpony na lýtka vestoje (stroj)": {
+    tech: "Ramena pod polštáři stroje. Nohy na okraji plošiny, paty dolů (protažení). Stoupejte co nejvýš na špičky, držte 1 s nahoře. Pomalý návrat (3 s). Plný rozsah pohybu.",
+    yt: "https://www.youtube.com/results?search_query=v%C3%BDpony+na+l%C3%BDtka+vestoje+technika"
+  },
+  "Výpony vsedě (soleus)": {
+    tech: "Seďte, závaží/činka na stehnech. Paty na plošině, špičky na okraji. Zvedejte paty co nejvýš. Jde o pomalý sval – pomalé tempo 2 s nahoru, 3 s dolů.",
+    yt: "https://www.youtube.com/results?search_query=v%C3%BDpony+vsed%C4%9B+soleus"
+  },
+  "Přítahy na hrazdě / Lat pulldown": {
+    tech: "Úchop o šířce ramen nebo širší. Prsa dopředu, mírný záklon. Tahy tyč/madla k horní části hrudníku. Lopatky stáhněte dolů a k sobě. Nekompenzujte pohybem těla.",
+    yt: "https://www.youtube.com/results?search_query=lat+pulldown+technika"
+  },
+  "Přítahy v předklonu s tyčí (Bent-over row)": {
+    tech: "Předklon přibližně 45°, záda rovná, kolena lehce pokrčená. Tahem přibližte tyč k dolnímu hrudníku. Lopatky stáhněte k sobě. Ovládejte pohyb – nešvihejte.",
+    yt: "https://www.youtube.com/results?search_query=bent+over+row+technika"
+  },
+  "Přítahy v sedě na kladce (Seated cable row)": {
+    tech: "Seďte vzpřímeně, lehce prohnuta záda. Tahem přibližte madlo k břichu. Lopatky stáhněte, nedovolte ramenům jít dopředu. Plné protažení vpřed na konci.",
+    yt: "https://www.youtube.com/results?search_query=seated+cable+row+technika"
+  },
+  "Face pull na kladce": {
+    tech: "Kladka na úrovni očí. Tahem přitáhněte lano k obličeji, lokty rozevřete nahoru. Cílem je zapojit zadní deltoid a rotátory ramene. Klíčové pro zdraví ramen.",
+    yt: "https://www.youtube.com/results?search_query=face+pull+technika"
+  },
+  "Hammer curl s činkami": {
+    tech: "Stojte vzpřímeně, paže podél těla. Neutrální úchop (palec nahoru). Zdvihejte k rameni bez pohybu loktu. Střídejte ruce nebo provádějte současně. Pomalý návrat.",
+    yt: "https://www.youtube.com/results?search_query=hammer+curl+technika"
+  },
+  "Koncentrační zdvihy / EZ curl": {
+    tech: "EZ curl: Stojte, EZ tyč s neutrálním úchopem. Curl s plným rozsahem. Koncentrační: sedněte, loket o vnitřní stranu stehna, zdvihejte jednoruční na maximum.",
+    yt: "https://www.youtube.com/results?search_query=biceps+curl+EZ+technika"
+  },
+  "Výpony na jedné noze (vlastní váha)": {
+    tech: "Stůjte na okraji schodu nebo vyvýšeném povrchu. Jedna noha volně visí. Výpon co nejvýš, 1 s nahoře, plné protažení dolů. Skvělý pro rovnováhu a unilaterální sílu.",
+    yt: "https://www.youtube.com/results?search_query=v%C3%BDpony+na+jedn%C3%A9+noh%C4%9B"
+  },
+  "Leg press": {
+    tech: "Nohy na plošině na šířce ramen, špičky mírně ven. Spouštějte do 90° v kolenou. Nezamykejte kolena nahoře. Nekrčte záda od opěrky. Bezpečná alternativa dřepu.",
+    yt: "https://www.youtube.com/results?search_query=leg+press+technika"
+  },
+  "Rumunský mrtvý tah s činkami": {
+    tech: "Stůjte vzpřímeně, činky přede stehny. Předkloňte trup (záda rovná!), spouštějte činky podél nohou. Pocítíte tah v zadním stehně. Vraťte se stažením hýždí.",
+    yt: "https://www.youtube.com/results?search_query=rumunsk%C3%BD+mrtv%C3%BD+tah+technika"
+  },
+  "Leg extension (izolace čtyřhlavého svalu)": {
+    tech: "Seďte tak, aby koleno bylo na okraji lavice. Zdvihejte plošinu do úplného natažení (2 s). 1 s hold. Pomalý návrat. Nepoužívejte hybnost. Cítíte palení v čtyřhlavém.",
+    yt: "https://www.youtube.com/results?search_query=leg+extension+technika"
+  },
+  "Leg curl (izolace zadního stehna)": {
+    tech: "Ležte na břiše, paty pod opěrku. Stahujte paty k hýždím co nejvíce. 1 s nahoře. Kontrolovaný návrat. Nestrkejte kyčle do lavice – zůstaňte plochí.",
+    yt: "https://www.youtube.com/results?search_query=leg+curl+technika"
+  },
+  "Výpady s činkami nebo chůze s výpadem": {
+    tech: "Krok vpřed dlouhý (přední koleno nad kotníkem). Zadní koleno klesne těsně nad podlahu. Odtlačte se přední nohou zpět. Trup vzpřímený, nevykláníte. Chůze = kroky za sebou.",
+    yt: "https://www.youtube.com/results?search_query=v%C3%BDpady+technika"
+  },
+  "Plank": {
+    tech: "Opřete se o předloktí a špičky. Tělo tvoří rovnou linii. Zapněte břicho, hýždě, neprohýbejte záda. Dýchejte normálně. Pohled dolů. Udržujte neutrální páteř.",
+    yt: "https://www.youtube.com/results?search_query=plank+spr%C3%A1vn%C3%A1+technika"
+  },
+  "Cable crunch / Zkracovačky s odporem": {
+    tech: "Klečte čelem ke kladce (lano za hlavou). Předkloňte se stažením břicha – ne tažením rukama. Pohyb pochází z lumbální flexe, ne z kyčlí. Krátký rozsah pohybu.",
+    yt: "https://www.youtube.com/results?search_query=cable+crunch+technika"
+  },
+  "Dead bug": {
+    tech: "Lehněte na záda. Paže nahoru, kolena 90° ve vzduchu. Natáhněte pravou ruku a levou nohu těsně nad zem (záda nezvedejte!). Vraťte, opakujte druhou stranu.",
+    yt: "https://www.youtube.com/results?search_query=dead+bug+cvik+technika"
+  },
+  "Zahřátí – pomalá chůze / lehké šlapání": {
+    tech: "5–10 minut velmi pomalého pohybu (60–65% max TF). Cílem je zvýšit teplotu svalů a připravit kardiovaskulární systém bez stresu.",
+    yt: "https://www.youtube.com/results?search_query=kardio+zahřátí+warm+up"
+  },
+  "Hlavní kardio – kolo venku nebo indoor": {
+    tech: "Udržujte stabilní tempo v zóně 65–75% max TF (130–145 tepů/min). Pohodlné, dlouhé dýchání. Pokud dokážete zpívat – příliš pomalu. Pokud mluvit – ideální.",
+    yt: "https://www.youtube.com/results?search_query=spinning+indoor+cycling+workout"
+  },
+  "Alternativa: běh / rychlá chůze": {
+    tech: "Běh v mírném tempu nebo rychlá chůze (6–7 km/h). Dopad na střed chodidla, ne na patu. Vzpřímené tělo, pohled vpřed. TF 130–145/min.",
+    yt: "https://www.youtube.com/results?search_query=spr%C3%A1vn%C3%A1+technika+b%C4%9Bhu"
+  },
+  "Intervalový sprint (volitelně 1× týdně)": {
+    tech: "30 s na 90% max TF (sprint / rychlé šlapání), poté 90 s odpočinek (chůze / pomalé šlapání). Opakujte 8×. Celkem ~20 min. Výborné pro metabolismus.",
+    yt: "https://www.youtube.com/results?search_query=HIIT+intervalov%C3%BD+tr%C3%A9nink+za%C4%8D%C3%A1te%C4%8Dn%C3%ADci"
+  },
+  "Protažení a cooldown": {
+    tech: "Statické protažení hlavních svalových skupin (quadriceps, hamstring, hrudník, záda). Každý strečink 30–60 s. Nikdy neprotahujte studené svaly. Jen po kardiu.",
+    yt: "https://www.youtube.com/results?search_query=strečink+po+kardiu+cooldown"
+  },
+  "Kliky (různé varianty: klasické, s úzkým postojem, prstové)": {
+    tech: "Tělo rovná linie od hlavy ke kotníkům. Hrudník se dotkne země. Lokty pod úhlem 45° od těla (ne kolmo). Úzký postoj = triceps, široký = prsa.",
+    yt: "https://www.youtube.com/results?search_query=kliky+spr%C3%A1vn%C3%A1+technika"
+  },
+  "Diamantové kliky (triceps)": {
+    tech: "Ruce blízko sebe (tvoří diamant palci a ukazováky). Lokty jdou podél těla. Velmi izoluje triceps. Náročnější varianta klasického kliku.",
+    yt: "https://www.youtube.com/results?search_query=diamantov%C3%A9+kliky+technika"
+  },
+  "Shyby (pokud máte tyč) nebo inverted row pod stolem": {
+    tech: "Shyby: úchop na šířku ramen, tahem přitáhněte hrudník k tyči. Inverted row: lehněte pod stůl, uchopte kraj, tělo rovné, tahejte hrudník k okraji stolu.",
+    yt: "https://www.youtube.com/results?search_query=shyby+technika+za%C4%8D%C3%A1te%C4%8Dn%C3%ADci"
+  },
+  "Pike push-up (ramena)": {
+    tech: "Začněte v planku, pak zvedněte hýždě nahoru (tvar obráceného V). Ohněte lokty a spusťte hlavu k zemi. Výbušně zpět. Zaměřeno na přední deltoid.",
+    yt: "https://www.youtube.com/results?search_query=pike+push+up+technika"
+  },
+  "Výpady po místnosti nebo dřepy s výskokem": {
+    tech: "Výpady: kroky po místnosti s plným rozsahem. Dřepy s výskokem: dřepněte do 90°, výbušně vyskočte, měkké přistání. Výborné pro rychlou sílu a kondici.",
+    yt: "https://www.youtube.com/results?search_query=dřepy+s+výskokem+technika"
+  },
+  "Výpony na lýtka na schodech": {
+    tech: "Stůjte na spodním schodu, paty přes okraj. Plné protažení dolů, poté výpon co nejvýš. Zkuste i jednostranně. Klíčový cvik pro lýtka bez vybavení.",
+    yt: "https://www.youtube.com/results?search_query=v%C3%BDpony+schody+l%C3%BDtka"
+  },
+  "Plank + boční plank": {
+    tech: "Plank: viz výše. Boční plank: opřete se o jedno předloktí a bok chodidla. Tělo rovná linie. Nevytáčejte hýždě dolů ani nahoru. Střídejte strany.",
+    yt: "https://www.youtube.com/results?search_query=boční+plank+technika"
+  },
+  "Mountainclimbers": {
+    tech: "Začněte ve vzporu (kliky pozice). Střídavě přitahujte kolena k hrudníku rychlým tempem. Záda rovná (jako plank). Výborný cvik pro kardio i core.",
+    yt: "https://www.youtube.com/results?search_query=mountain+climbers+technika"
+  }
+};
+
+// ============================================================
+// TRÉNINKOVÉ PLÁNY – 4 týdny
+// ============================================================
+
+const BASE_TRENINKY = {
+  A: {
+    nazev: "Posilovna A – Push (Hrudník, Ramena, Triceps) + Lýtka",
+    barva: "#e63946",
+    cviky: [
+      { nazev: "Bench press s činkou (nakloněná lavice 30°)", serie: ["4×8–10","4×8–10","4×6–8","4×12"], pozn: "Hlavní síla" },
+      { nazev: "Tlak s činkami vsedě (ramena)", serie: ["3×10–12","3×10–12","3×8–10","3×12"], pozn: "Objem ramen" },
+      { nazev: "Peck deck / Cable fly", serie: ["3×12–15","3×12–15","3×10 + drop set","3×15"], pozn: "Izolace prsou" },
+      { nazev: "Laterální zdvihy s činkami", serie: ["3×15","3×15","4×12","3×20"], pozn: "Šířka ramen" },
+      { nazev: "Tricepsové stahování kladky (přímá tyč)", serie: ["3×12–15","3×12–15","3×10","3×15"], pozn: "" },
+      { nazev: "Skull crushers s EZ tyčí", serie: ["3×10–12","3×10–12","3×8","3×12"], pozn: "" },
+      { nazev: "Výpony na lýtka vestoje (stroj)", serie: ["4×15–20","4×15–20","4×12","4×20"], pozn: "Lýtka – těžký odpor" },
+      { nazev: "Výpony vsedě (soleus)", serie: ["3×20","3×20","3×15","3×25"], pozn: "Pomalé tempo" },
+    ]
+  },
+  B: {
+    nazev: "Posilovna B – Pull (Záda, Biceps) + Lýtka",
+    barva: "#e63946",
+    cviky: [
+      { nazev: "Přítahy na hrazdě / Lat pulldown", serie: ["4×8–10","4×8–10","4×6–8","4×12"], pozn: "Šířka zad" },
+      { nazev: "Přítahy v předklonu s tyčí (Bent-over row)", serie: ["4×8–10","4×8–10","4×6–8","4×12"], pozn: "Tloušťka zad" },
+      { nazev: "Přítahy v sedě na kladce (Seated cable row)", serie: ["3×12","3×12","3×10","3×15"], pozn: "" },
+      { nazev: "Face pull na kladce", serie: ["3×15","3×15","3×12","3×20"], pozn: "Zdraví ramen" },
+      { nazev: "Hammer curl s činkami", serie: ["3×10–12","3×10–12","3×8","3×12"], pozn: "Biceps + předloktí" },
+      { nazev: "Koncentrační zdvihy / EZ curl", serie: ["3×12","3×12","3×10","3×15"], pozn: "Izolace bicepsu" },
+      { nazev: "Výpony na lýtka vestoje (stroj)", serie: ["4×15–20","4×15–20","4×12","4×20"], pozn: "" },
+      { nazev: "Výpony na jedné noze (vlastní váha)", serie: ["3×20","3×20","3×15","3×25"], pozn: "Rovnováha" },
+    ]
+  },
+  C: {
+    nazev: "Posilovna C – Nohy, Hýždě + Core",
+    barva: "#e63946",
+    cviky: [
+      { nazev: "Leg press", serie: ["4×10–12","4×10–12","4×8","4×15"], pozn: "Bezpečná alt. dřepu" },
+      { nazev: "Rumunský mrtvý tah s činkami", serie: ["3×10","3×10","3×8","3×12"], pozn: "Zadní stehna, hýždě" },
+      { nazev: "Leg extension (izolace čtyřhlavého svalu)", serie: ["3×12–15","3×12–15","3×10 + drop","3×15"], pozn: "" },
+      { nazev: "Leg curl (izolace zadního stehna)", serie: ["3×12–15","3×12–15","3×10","3×15"], pozn: "" },
+      { nazev: "Výpady s činkami nebo chůze s výpadem", serie: ["3×10/nohu","3×10/nohu","3×8/nohu","3×12/nohu"], pozn: "" },
+      { nazev: "Plank", serie: ["3×45–60s","3×45–60s","3×60s","3×30s"], pozn: "Stabilita středu těla" },
+      { nazev: "Cable crunch / Zkracovačky s odporem", serie: ["3×15","3×15","3×12","3×20"], pozn: "" },
+      { nazev: "Dead bug", serie: ["3×10 stran","3×10 stran","3×12 stran","3×8 stran"], pozn: "Ochrana zad" },
+    ]
+  },
+  cardio: {
+    nazev: "Kardio trénink",
+    barva: "#2a9d8f",
+    cviky: [
+      { nazev: "Zahřátí – pomalá chůze / lehké šlapání", serie: ["5–10 min","5–10 min","5–10 min","5–10 min"], pozn: "" },
+      { nazev: "Hlavní kardio – kolo venku nebo indoor", serie: ["30 min @ 65% TF","35 min @ 70% TF","40 min @ 75% TF","25 min @ 65% TF"], pozn: "Spalování tuků" },
+      { nazev: "Alternativa: běh / rychlá chůze", serie: ["20 min","25 min","30 min","20 min"], pozn: "TF 130–145/min" },
+      { nazev: "Intervalový sprint (volitelně 1× týdně)", serie: ["6×30s sprint","7×30s sprint","8×30s sprint","5×30s sprint"], pozn: "Boostuje metabolismus" },
+      { nazev: "Protažení a cooldown", serie: ["5–10 min","5–10 min","5–10 min","10 min"], pozn: "" },
+    ]
+  },
+  home: {
+    nazev: "Domácí trénink – Vlastní váha",
+    barva: "#457b9d",
+    cviky: [
+      { nazev: "Kliky (různé varianty: klasické, s úzkým postojem, prstové)", serie: ["4×max","4×max","4×max + pomalejší","4×max -20%"], pozn: "" },
+      { nazev: "Diamantové kliky (triceps)", serie: ["3×12–15","3×12–15","3×10","3×15"], pozn: "" },
+      { nazev: "Shyby (pokud máte tyč) nebo inverted row pod stolem", serie: ["3×max","3×max","3×max","3×max"], pozn: "" },
+      { nazev: "Pike push-up (ramena)", serie: ["3×12","3×12","3×10","3×15"], pozn: "" },
+      { nazev: "Výpady po místnosti nebo dřepy s výskokem", serie: ["3×15","3×15","3×12","3×20"], pozn: "" },
+      { nazev: "Výpony na lýtka na schodech", serie: ["4×25","4×25","4×20","4×30"], pozn: "Klíčové pro lýtka" },
+      { nazev: "Plank + boční plank", serie: ["3×45s","3×45s","3×60s","3×30s"], pozn: "" },
+      { nazev: "Mountainclimbers", serie: ["3×30s","3×35s","3×40s","3×25s"], pozn: "Kardio + core" },
+    ]
+  }
+};
+
+// ============================================================
+// JÍDELNÍČEK
+// ============================================================
+const JIDLA = [
+  {
+    cas: "7:00", nazev: "Snídaně", ikona: "☀️",
+    popis: "Ovesná kaše s proteinem",
+    ingredience: ["80 g ovesných vloček","300 ml plnotučného mléka (nebo rostlinného)","1 odměrka (30 g) proteinu nebo 200 g nízkotučného tvarohu","1 banán nebo hrst borůvek","1 lžíce chia semínek","Skořice dle chuti"],
+    makra: { kcal:540, b:40, s:65, t:12 },
+    tip: "Vločky lze připravit večer předem (overnight oats)."
+  },
+  {
+    cas: "10:30", nazev: "Svačina 1", ikona: "🥗",
+    popis: "Tvaroh s ořechy a ovocem",
+    ingredience: ["250 g nízkotučného tvarohu (Madeta, Jihočeský)","30 g vlašských nebo mandlí","1 jablko nebo 150 g jahod","Trochu medu nebo stévie"],
+    makra: { kcal:370, b:32, s:22, t:16 },
+    tip: "Tvaroh je nejlevnější a nejdostupnější zdroj bílkovin v ČR."
+  },
+  {
+    cas: "13:00", nazev: "Oběd", ikona: "🍽️",
+    popis: "Kuřecí/rybí prsa se zeleninou a přílohou",
+    ingredience: ["200 g kuřecích prsou (nebo 200 g tresky/tilapie/lososa)","150 g vařené rýže, bulguru nebo brambor","300 g zeleniny (brokolice, paprika, cuketa, mrkev)","1 lžíce olivového oleje na restování","Koření: česnek, paprika, kmín, sůl"],
+    makra: { kcal:560, b:52, s:55, t:12 },
+    tip: "Batch cooking – 3× dávka na celý týden v neděli večer."
+  },
+  {
+    cas: "16:30", nazev: "Svačina 2 / Pre-workout", ikona: "💪",
+    popis: "Vejce a celozrnný chléb nebo proteinový shake",
+    ingredience: ["Varianta A: 3 vařená vejce + 2 plátky celozrnného chleba (Lieken)","Varianta B: 1 odměrka proteinu v 300 ml vody + 1 banán","Varianta C: 200 g řeckého jogurtu + 1 lžíce arašídového másla"],
+    makra: { kcal:320, b:28, s:28, t:10 },
+    tip: "Snězte 60–90 min před tréninkem pro optimální energii."
+  },
+  {
+    cas: "19:30", nazev: "Večeře", ikona: "🌙",
+    popis: "Vysokobílkovinná večeře s nízkým obsahem sacharidů",
+    ingredience: ["200 g krůtích/kuřecích prsou nebo 2 vejce + 150 g cottage cheese","Alternativa: 200 g makrely/tuňáka/sardinek (konzerva)","Velký zeleninový salát (libovolná zelenina dle sezóny)","1 lžíce olivového oleje + citron jako dresink","Hrst baby špenátu nebo rukoly"],
+    makra: { kcal:310, b:38, s:8, t:13 },
+    tip: "Po 18:00 výrazně omezte sacharidy – přispívá k rychlejšímu spalování."
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentTab = 'tyden';
+let currentWeek = 1;
+let currentTrenink = 'A';
+let openExercise = null;
+let openMeal = null;
+let weightData = JSON.parse(localStorage.getItem('weightData') || '[]');
+let workoutLog = JSON.parse(localStorage.getItem('workoutLog') || '[]');
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // Set today's date on inputs
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('w-date').value = today;
+  document.getElementById('wl-date').value = today;
+
+  renderWeekGrid();
+  renderWeekProgHighlight();
+  renderTreninkyTabs();
+  renderTrenink();
+  renderMeals();
+  renderWeightLog();
+  renderWeightChart();
+  renderWorkoutLog();
+
+  // Workout type change listener
+  document.getElementById('wl-type').addEventListener('change', () => {
+    renderWorkoutInputs();
+  });
+  renderWorkoutInputs();
+});
+
+// ============================================================
+// TAB & WEEK SWITCHING
+// ============================================================
+function setTab(id, btn) {
+  document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+  document.getElementById('tab-' + id).classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTab = id;
+}
+
+function setWeek(n, btn) {
+  currentWeek = n;
+  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderWeekProgHighlight();
+  renderTrenink();
+}
+
+function renderWeekProgHighlight() {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('prog-w' + i);
+    if (el) {
+      el.classList.toggle('focus', i === currentWeek);
+      el.style.borderLeftColor = i === currentWeek ? 'var(--red)' : 'var(--border)';
+      el.style.background = i === currentWeek ? 'rgba(230,57,70,0.1)' : '';
+    }
+  }
+}
+
+// ============================================================
+// WEEK GRID
+// ============================================================
+function renderWeekGrid() {
+  const grid = document.getElementById('week-grid');
+  grid.innerHTML = SCHEDULE.map(d => `
+    <div class="day-card" style="border-top-color:${d.barva}" onclick="handleDayClick('${d.typeKey}')">
+      <div class="day-name" style="color:${d.barva}">${d.den}</div>
+      <div class="day-type" style="color:${d.barva}">${TYP_LABEL[d.typ]}</div>
+      <div class="day-label">${d.label}</div>
+    </div>
+  `).join('');
+}
+
+function handleDayClick(key) {
+  if (!key) return;
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    if (b.textContent.includes('Trénink')) { b.click(); }
+  });
+  // Switch to treninky tab manually
+  document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+  document.getElementById('tab-treninky').classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.includes('Trénink'));
+  });
+  currentTrenink = key;
+  renderTreninkyTabs();
+  renderTrenink();
+}
+
+// ============================================================
+// TRÉNINKY
+// ============================================================
+const T_TABS = [
+  {id:'A', label:'Posilovna A'},
+  {id:'B', label:'Posilovna B'},
+  {id:'C', label:'Posilovna C'},
+  {id:'cardio', label:'Kardio'},
+  {id:'home', label:'Doma'},
+];
+
+function renderTreninkyTabs() {
+  const cont = document.getElementById('t-tabs');
+  cont.innerHTML = T_TABS.map(t => `
+    <button class="t-tab ${currentTrenink===t.id?'active':''}" onclick="setTrenink('${t.id}')">${t.label}</button>
+  `).join('');
+}
+
+function setTrenink(id) {
+  currentTrenink = id;
+  openExercise = null;
+  renderTreninkyTabs();
+  renderTrenink();
+}
+
+function renderTrenink() {
+  const t = BASE_TRENINKY[currentTrenink];
+  const wi = currentWeek - 1;
+  const weekLabels = ['Týden 1 – Adaptace', 'Týden 2 – Budování', 'Týden 3 – Intenzita', 'Týden 4 – Deload'];
+  const cont = document.getElementById('t-content');
+  cont.innerHTML = `
+    <div class="t-header" style="background:${t.barva}22;border:1px solid ${t.barva}66;color:${t.barva}">
+      ${t.nazev}
+      <span style="margin-left:12px;font-size:11px;color:#fff;background:${t.barva};border-radius:4px;padding:2px 8px">${weekLabels[wi]}</span>
+    </div>
+    <div class="ex-list" id="ex-list"></div>
+    <div class="t-footer">
+      <strong>⏱ Tempo:</strong> 3 s dolů, 1 s nahoře &nbsp;|&nbsp;
+      <strong>⏸ Přestávky:</strong> 60–90 s mezi sériemi &nbsp;|&nbsp;
+      <strong>📈 Progrese:</strong> přidávejte 2,5 kg každé 2 týdny
+    </div>
+  `;
+  const list = document.getElementById('ex-list');
+  list.innerHTML = t.cviky.map((c, i) => {
+    const det = CVIKY_DETAIL[c.nazev] || {};
+    const serie = Array.isArray(c.serie) ? c.serie[wi] : c.serie;
+    return `
+      <div class="ex-card">
+        <div class="ex-card-head" onclick="toggleEx(${i})">
+          <div class="ex-num" style="background:${t.barva}33;border:2px solid ${t.barva};color:${t.barva}">${i+1}</div>
+          <div class="ex-info">
+            <div class="ex-name">${c.nazev}</div>
+            ${c.pozn ? `<div class="ex-note">${c.pozn}</div>` : ''}
+          </div>
+          <div class="ex-serie" style="background:${t.barva}22;border:1px solid ${t.barva}55;color:${t.barva}">${serie}</div>
+          <div class="ex-chevron" id="chev-${i}">▼</div>
+        </div>
+        <div class="ex-detail" id="ex-det-${i}" style="display:none">
+          <div class="ex-detail-inner">
+            ${det.tech ? `
+              <div class="ex-tech-title">🎯 Technika provedení</div>
+              <div class="ex-tech-body">${det.tech}</div>
+            ` : ''}
+            ${det.yt ? `
+              <a class="ex-yt-link" href="${det.yt}" target="_blank" rel="noopener">
+                ▶ Ukázka na YouTube
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleEx(i) {
+  const det = document.getElementById('ex-det-' + i);
+  const chev = document.getElementById('chev-' + i);
+  if (!det) return;
+  const open = det.style.display !== 'none';
+  // Close all
+  document.querySelectorAll('[id^="ex-det-"]').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('[id^="chev-"]').forEach(el => el.textContent = '▼');
+  if (!open) {
+    det.style.display = 'block';
+    chev.textContent = '▲';
+  }
+}
+
+// ============================================================
+// JÍDELNÍČEK
+// ============================================================
+function renderMeals() {
+  const list = document.getElementById('meal-list');
+  list.innerHTML = JIDLA.map((j, i) => `
+    <div class="meal-card">
+      <div class="meal-head" onclick="toggleMeal(${i})">
+        <div class="meal-icon">${j.ikona}</div>
+        <div class="meal-meta">
+          <div class="meal-row1">
+            <span class="meal-time">${j.cas}</span>
+            <span class="meal-name">${j.nazev}</span>
+          </div>
+          <div class="meal-desc">${j.popis}</div>
+        </div>
+        <div class="meal-badges">
+          <div class="badge" style="background:#e6394622;color:#e63946;border:1px solid #e6394644">${j.makra.kcal} kcal</div>
+          <div class="badge" style="background:#2a9d8f22;color:#2a9d8f;border:1px solid #2a9d8f44">${j.makra.b}g B</div>
+          <div class="badge" style="background:#e9c46a22;color:#e9c46a;border:1px solid #e9c46a44">${j.makra.s}g S</div>
+        </div>
+        <div class="meal-chevron" id="mchev-${i}">▼</div>
+      </div>
+      <div class="meal-body" id="meal-body-${i}" style="display:none">
+        <div class="ing-title">Ingredience:</div>
+        <ul class="ing-list">
+          ${j.ingredience.map(ing => `<li>${ing}</li>`).join('')}
+        </ul>
+        <div style="margin-top:10px;font-size:11px;color:#888;display:flex;gap:12px;flex-wrap:wrap">
+          <span>🔥 <strong style="color:#e63946">${j.makra.kcal} kcal</strong></span>
+          <span>🥩 <strong style="color:#2a9d8f">${j.makra.b}g bílkoviny</strong></span>
+          <span>🌾 <strong style="color:#e9c46a">${j.makra.s}g sacharidy</strong></span>
+          <span>🫒 <strong style="color:#457b9d">${j.makra.t}g tuky</strong></span>
+        </div>
+        ${j.tip ? `<div class="tip-box">💡 ${j.tip}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleMeal(i) {
+  const body = document.getElementById('meal-body-' + i);
+  const chev = document.getElementById('mchev-' + i);
+  const open = body.style.display !== 'none';
+  document.querySelectorAll('[id^="meal-body-"]').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('[id^="mchev-"]').forEach(el => el.textContent = '▼');
+  if (!open) { body.style.display = 'block'; chev.textContent = '▲'; }
+}
+
+// ============================================================
+// WEIGHT TRACKER
+// ============================================================
+function addWeight() {
+  const date = document.getElementById('w-date').value;
+  const kg = parseFloat(document.getElementById('w-kg').value);
+  if (!date || isNaN(kg) || kg < 30 || kg > 300) {
+    alert('Zadejte platné datum a váhu (30–300 kg).');
+    return;
+  }
+  weightData = weightData.filter(w => w.date !== date);
+  weightData.push({ date, kg });
+  weightData.sort((a, b) => a.date.localeCompare(b.date));
+  localStorage.setItem('weightData', JSON.stringify(weightData));
+  document.getElementById('w-kg').value = '';
+  renderWeightLog();
+  renderWeightChart();
+}
+
+function deleteWeight(date) {
+  weightData = weightData.filter(w => w.date !== date);
+  localStorage.setItem('weightData', JSON.stringify(weightData));
+  renderWeightLog();
+  renderWeightChart();
+}
+
+function renderWeightLog() {
+  const log = document.getElementById('weight-log');
+  if (weightData.length === 0) {
+    log.innerHTML = '<div class="wl-row" style="color:#555;justify-content:center;font-size:12px">Zatím žádná data. Přidejte první záznam výše.</div>';
+    return;
+  }
+  const reversed = [...weightData].reverse();
+  log.innerHTML = reversed.map((w, i) => {
+    const prev = reversed[i + 1];
+    let delta = '';
+    if (prev) {
+      const d = (w.kg - prev.kg).toFixed(1);
+      const color = d <= 0 ? '#4caf50' : '#e63946';
+      delta = `<span class="wl-delta" style="color:${color}">${d > 0 ? '+' : ''}${d} kg</span>`;
+    }
+    const fmt = new Date(w.date + 'T12:00:00').toLocaleDateString('cs-CZ', {day:'numeric',month:'short',year:'numeric'});
+    return `<div class="wl-row">
+      <span class="wl-date">${fmt}</span>
+      <span class="wl-kg">${w.kg} kg</span>
+      ${delta}
+      <button class="wl-del" onclick="deleteWeight('${w.date}')" title="Smazat">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function renderWeightChart() {
+  const svg = document.getElementById('weight-chart');
+  if (weightData.length < 2) {
+    svg.innerHTML = '<text x="350" y="75" text-anchor="middle" fill="#555" font-size="14">Přidejte alespoň 2 záznamy pro zobrazení grafu</text>';
+    return;
+  }
+  const W = 700, H = 140, PAD = 30;
+  const kgs = weightData.map(w => w.kg);
+  const minKg = Math.min(...kgs, 85) - 2;
+  const maxKg = Math.max(...kgs) + 2;
+  const n = weightData.length;
+  const pts = weightData.map((w, i) => ({
+    x: PAD + (i / (n - 1)) * (W - 2 * PAD),
+    y: PAD + ((maxKg - w.kg) / (maxKg - minKg)) * (H - 2 * PAD)
+  }));
+  const goalY = PAD + ((maxKg - 87.5) / (maxKg - minKg)) * (H - 2 * PAD);
+  const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaD = pathD + ` L${pts[pts.length-1].x},${H-PAD} L${pts[0].x},${H-PAD} Z`;
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e63946" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#e63946" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="${PAD}" y1="${goalY.toFixed(1)}" x2="${W-PAD}" y2="${goalY.toFixed(1)}" stroke="#2a9d8f" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="${W-PAD+2}" y="${goalY.toFixed(1)}" fill="#2a9d8f" font-size="9" dominant-baseline="middle">Cíl 85–90</text>
+    <path d="${areaD}" fill="url(#agrad)"/>
+    <path d="${pathD}" fill="none" stroke="#e63946" stroke-width="2.5" stroke-linejoin="round"/>
+    ${pts.map((p, i) => `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#e63946"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" fill="#e8e8e8" font-size="9">${weightData[i].kg}</text>
+    `).join('')}
+  `;
+}
+
+// ============================================================
+// WORKOUT LOG
+// ============================================================
+function renderWorkoutInputs() {
+  const type = document.getElementById('wl-type').value;
+  const t = BASE_TRENINKY[type];
+  const cont = document.getElementById('wlog-ex-inputs');
+  cont.innerHTML = t.cviky.map((c, i) => `
+    <div class="wlog-ex">
+      <div class="wlog-ex-name">${i+1}. ${c.nazev}</div>
+      <div class="wlog-sets">
+        <div class="wlog-set"><div class="wlog-set-label">Série</div><input class="wlog-set-input" type="number" id="wl-sets-${i}" placeholder="3" min="1" max="10"></div>
+        <div class="wlog-set"><div class="wlog-set-label">Opakování</div><input class="wlog-set-input" type="number" id="wl-reps-${i}" placeholder="10" min="1" max="100"></div>
+        <div class="wlog-set"><div class="wlog-set-label">Váha (kg)</div><input class="wlog-set-input" type="number" id="wl-kg-${i}" placeholder="0" min="0" max="500" step="0.5"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveWorkout() {
+  const date = document.getElementById('wl-date').value;
+  const type = document.getElementById('wl-type').value;
+  if (!date) { alert('Zadejte datum tréninku.'); return; }
+  const t = BASE_TRENINKY[type];
+  const exercises = t.cviky.map((c, i) => ({
+    nazev: c.nazev,
+    serie: parseInt(document.getElementById(`wl-sets-${i}`)?.value) || 0,
+    reps: parseInt(document.getElementById(`wl-reps-${i}`)?.value) || 0,
+    kg: parseFloat(document.getElementById(`wl-kg-${i}`)?.value) || 0,
+  })).filter(e => e.serie > 0 || e.reps > 0);
+
+  workoutLog.unshift({ date, type, exercises, week: currentWeek });
+  if (workoutLog.length > 50) workoutLog.pop();
+  localStorage.setItem('workoutLog', JSON.stringify(workoutLog));
+  renderWorkoutLog();
+  renderWorkoutInputs();
+  alert('✅ Trénink uložen!');
+}
+
+function renderWorkoutLog() {
+  const cont = document.getElementById('wlog-history');
+  if (workoutLog.length === 0) {
+    cont.innerHTML = '<div style="color:#555;font-size:12px;text-align:center;padding:12px">Zatím žádné tréninky uloženy.</div>';
+    return;
+  }
+  const typeNames = {A:'Push', B:'Pull', C:'Nohy', cardio:'Kardio', home:'Doma'};
+  cont.innerHTML = workoutLog.slice(0, 10).map((w, wi) => {
+    const fmt = new Date(w.date + 'T12:00:00').toLocaleDateString('cs-CZ', {day:'numeric',month:'short',year:'numeric'});
+    const filled = w.exercises.filter(e => e.serie > 0 || e.reps > 0);
+    return `<div class="wlog-day">
+      <div class="wlog-day-head">
+        <span class="wlog-day-date">${fmt} · Týden ${w.week||'?'}</span>
+        <span class="wlog-day-type">Posilovna ${typeNames[w.type]||w.type}</span>
+      </div>
+      <div class="wlog-day-exs">
+        ${filled.length === 0 ? '<span style="color:#555;font-size:11px">Žádné cviky zaznamenány</span>' :
+          filled.map(e => `<div class="wlog-day-ex">• ${e.nazev}${e.serie ? ` – ${e.serie}×${e.reps}` : ''}${e.kg ? ` @ ${e.kg} kg` : ''}</div>`).join('')
+        }
+      </div>
+    </div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
