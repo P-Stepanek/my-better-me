@@ -3,190 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>My Better Me – Fitness Plán</title>
+<title>My Better Me</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --red: #e63946; --teal: #2a9d8f; --blue: #457b9d; --gray: #6c757d;
-    --gold: #e9c46a; --bg: #0f0f13; --card: #1a1a24; --border: #2a2a35;
-    --text: #e8e8e8; --muted: #888;
+    --red: #c0392b; --teal: #1a7a6e; --blue: #2c6b8a; --gray: #6c757d;
+    --gold: #b8860b; --bg: #f4f6f8; --card: #ffffff; --border: #e0e4ea;
+    --text: #1a1a2e; --muted: #6b7280; --shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
   html { font-size: 16px; }
   body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
   /* HEADER */
   .header {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 60%, #e8f0fe 100%);
     padding: 24px 16px 16px;
     border-bottom: 2px solid var(--red);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   }
   .header-inner { max-width: 780px; margin: 0 auto; }
   .header-eyebrow { font-size: 10px; letter-spacing: 3px; color: var(--red); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
-  .header-title { font-size: clamp(20px, 5vw, 28px); font-weight: 800; color: #fff; line-height: 1.2; }
+  .header-title { font-size: clamp(22px, 5vw, 32px); font-weight: 800; color: var(--text); line-height: 1.2; }
   .header-title span.accent { color: var(--red); }
-  .header-title span.sub { color: #aaa; font-size: clamp(13px, 3vw, 16px); font-weight: 400; }
+  .header-title span.sub { color: var(--muted); font-size: clamp(13px, 3vw, 16px); font-weight: 400; }
   .header-stats { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-  .stat-chip { background: rgba(255,255,255,0.07); border-radius: 8px; padding: 5px 10px; font-size: 12px; }
-  .stat-chip strong { color: #fff; }
-  .stat-chip span { color: #888; margin-left: 4px; font-size: 10px; }
+  .stat-chip { background: rgba(192,57,43,0.07); border: 1px solid rgba(192,57,43,0.15); border-radius: 8px; padding: 5px 10px; font-size: 12px; }
+  .stat-chip strong { color: var(--text); }
+  .stat-chip span { color: var(--muted); margin-left: 4px; font-size: 10px; }
 
   /* WEEK SELECTOR */
-  .week-bar { background: #111118; border-bottom: 1px solid var(--border); padding: 8px 16px; }
+  .week-bar { background: #ffffff; border-bottom: 1px solid var(--border); padding: 8px 16px; box-shadow: var(--shadow); }
   .week-bar-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; gap: 8px; overflow-x: auto; }
-  .week-btn { padding: 6px 14px; border-radius: 20px; border: 2px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .2s; }
+  .week-btn { padding: 6px 14px; border-radius: 20px; border: 2px solid var(--border); background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .2s; }
   .week-btn.active { border-color: var(--red); background: var(--red); color: #fff; }
 
   /* MAIN TABS */
-  .tabs { background: #16161c; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  .tabs { background: #ffffff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; box-shadow: var(--shadow); }
   .tabs-inner { max-width: 780px; margin: 0 auto; display: flex; overflow-x: auto; }
   .tab-btn { padding: 13px 16px; background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-size: 13px; font-weight: 400; cursor: pointer; white-space: nowrap; transition: all .2s; flex-shrink: 0; }
-  .tab-btn.active { border-bottom-color: var(--red); color: #fff; font-weight: 700; }
+  .tab-btn.active { border-bottom-color: var(--red); color: var(--text); font-weight: 700; }
 
   /* CONTENT */
   .content { max-width: 780px; margin: 0 auto; padding: 20px 14px 80px; }
-  .section-title { font-size: 17px; font-weight: 800; color: #fff; border-left: 4px solid var(--red); padding-left: 12px; margin-bottom: 16px; }
+  .section-title { font-size: 17px; font-weight: 800; color: var(--text); border-left: 4px solid var(--red); padding-left: 12px; margin-bottom: 16px; }
 
   /* WEEKLY SCHEDULE */
   .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 20px; }
-  .day-card { background: var(--card); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; border-top: 3px solid transparent; transition: transform .15s; }
-  .day-card:hover { transform: translateY(-2px); }
+  .day-card { background: var(--card); border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; border-top: 3px solid transparent; transition: transform .15s; box-shadow: var(--shadow); }
+  .day-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
   .day-card .day-name { font-size: clamp(13px, 3vw, 18px); font-weight: 800; }
   .day-card .day-type { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
-  .day-card .day-label { font-size: 9px; color: #aaa; margin-top: 4px; line-height: 1.3; }
+  .day-card .day-label { font-size: 9px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
 
   .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
-  .info-card { background: var(--card); border-radius: 10px; padding: 14px 14px; border-top: 3px solid transparent; }
+  .info-card { background: var(--card); border-radius: 10px; padding: 14px 14px; border-top: 3px solid transparent; box-shadow: var(--shadow); }
   .info-card .ic-icon { font-size: 20px; margin-bottom: 6px; }
   .info-card .ic-title { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
-  .info-card .ic-body { font-size: 12px; color: #ccc; line-height: 1.5; }
+  .info-card .ic-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
   /* HR ZONE */
-  .hr-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px; }
-  .hr-bar { position: relative; height: 26px; background: #0f0f13; border-radius: 6px; overflow: hidden; margin: 10px 0; }
+  .hr-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px; box-shadow: var(--shadow); }
+  .hr-bar { position: relative; height: 26px; background: #f0f0f0; border-radius: 6px; overflow: hidden; margin: 10px 0; }
   .hr-zone { position: absolute; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; }
-  .hr-label { font-size: 13px; color: #ccc; margin-top: 4px; }
+  .hr-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
   /* TRAINING TABS */
   .t-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-  .t-tab { padding: 7px 13px; border-radius: 20px; border: 2px solid var(--border); background: var(--card); color: #fff; font-size: 12px; font-weight: 400; cursor: pointer; transition: all .2s; }
-  .t-tab.active { border-color: var(--red); background: var(--red); font-weight: 700; }
+  .t-tab { padding: 7px 13px; border-radius: 20px; border: 2px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 400; cursor: pointer; transition: all .2s; }
+  .t-tab.active { border-color: var(--red); background: var(--red); color: #fff; font-weight: 700; }
 
   .t-header { border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; font-weight: 700; font-size: 14px; }
 
   /* EXERCISE LIST */
   .ex-list { display: grid; gap: 8px; }
-  .ex-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .ex-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
   .ex-card-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; }
   .ex-num { min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
   .ex-info { flex: 1; }
   .ex-name { font-weight: 600; font-size: 13px; color: var(--text); }
   .ex-note { font-size: 11px; color: var(--muted); margin-top: 1px; }
   .ex-serie { border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
-  .ex-chevron { color: #555; font-size: 14px; flex-shrink: 0; }
-  .ex-detail { padding: 0 14px 12px; border-top: 1px solid var(--border); }
+  .ex-chevron { color: #bbb; font-size: 14px; flex-shrink: 0; }
+  .ex-detail { padding: 0 14px 12px; border-top: 1px solid var(--border); background: #fafbfc; }
   .ex-detail-inner { padding-top: 10px; }
   .ex-tech-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-  .ex-tech-body { font-size: 12px; color: #ccc; line-height: 1.6; }
+  .ex-tech-body { font-size: 12px; color: #444; line-height: 1.6; }
   .ex-yt-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; background: #c00; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700; color: #fff; text-decoration: none; }
   .ex-yt-link:hover { background: #a00; }
 
-  .t-footer { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #aaa; line-height: 1.7; margin-top: 12px; }
+  .t-footer { background: #f8f9fa; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 12px; }
   .t-footer strong { color: var(--text); }
 
   /* WEEK PROGRAM */
   .week-program { margin-bottom: 20px; }
   .week-prog-title { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
   .prog-grid { display: grid; gap: 6px; }
-  .prog-row { background: var(--card); border-left: 3px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 12px; }
+  .prog-row { background: var(--card); border-left: 3px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 12px; box-shadow: var(--shadow); }
   .prog-row.focus { border-left-color: var(--red); }
-  .prog-row .pr-week { font-weight: 700; color: #fff; }
-  .prog-row .pr-desc { color: #aaa; margin-top: 2px; }
+  .prog-row .pr-week { font-weight: 700; color: var(--text); }
+  .prog-row .pr-desc { color: var(--muted); margin-top: 2px; }
 
   /* FOOD */
   .macro-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-  .macro-chip { border-radius: 10px; padding: 9px 12px; flex: 1; min-width: 80px; text-align: center; }
+  .macro-chip { border-radius: 10px; padding: 9px 12px; flex: 1; min-width: 80px; text-align: center; box-shadow: var(--shadow); }
   .macro-val { font-size: 18px; font-weight: 800; }
-  .macro-lbl { font-size: 10px; color: #888; margin-top: 2px; }
+  .macro-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* DAY SELECTOR for meals */
+  .day-tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
+  .day-tab { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all .2s; }
+  .day-tab.active { border-color: var(--teal); background: var(--teal); color: #fff; }
 
   .meal-list { display: grid; gap: 12px; }
-  .meal-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .meal-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
   .meal-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; }
   .meal-icon { font-size: 22px; flex-shrink: 0; }
   .meal-meta { flex: 1; }
   .meal-row1 { display: flex; align-items: center; gap: 8px; }
-  .meal-time { font-size: 10px; color: #888; font-weight: 600; }
-  .meal-name { font-size: 13px; font-weight: 700; }
-  .meal-desc { font-size: 12px; color: #aaa; margin-top: 2px; }
+  .meal-time { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .meal-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .meal-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .meal-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
   .badge { border-radius: 4px; padding: 2px 5px; font-size: 10px; font-weight: 700; }
-  .meal-chevron { color: #555; font-size: 14px; flex-shrink: 0; margin-left: 4px; }
-  .meal-body { padding: 0 14px 12px; border-top: 1px solid var(--border); }
+  .meal-chevron { color: #bbb; font-size: 14px; flex-shrink: 0; margin-left: 4px; }
+  .meal-body { padding: 0 14px 12px; border-top: 1px solid var(--border); background: #fafbfc; }
   .ing-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 10px 0 6px; }
   .ing-list { padding-left: 16px; }
-  .ing-list li { font-size: 12px; color: #ccc; margin-bottom: 3px; }
-  .tip-box { background: #1e2a1e; border-left: 3px solid #4caf50; border-radius: 0 6px 6px 0; padding: 7px 10px; font-size: 11px; color: #a5d6a7; margin-top: 8px; }
+  .ing-list li { font-size: 12px; color: #444; margin-bottom: 3px; }
+  .tip-box { background: #f0faf0; border-left: 3px solid #4caf50; border-radius: 0 6px 6px 0; padding: 7px 10px; font-size: 11px; color: #2e7d32; margin-top: 8px; }
 
-  .shop-box { background: #1a2a1a; border: 1px solid #2a4a2a; border-radius: 12px; padding: 14px; margin-top: 16px; }
-  .shop-title { font-weight: 700; color: #4caf50; margin-bottom: 8px; font-size: 13px; }
+  .shop-box { background: #f0faf0; border: 1px solid #c8e6c9; border-radius: 12px; padding: 14px; margin-top: 16px; }
+  .shop-title { font-weight: 700; color: #2e7d32; margin-bottom: 8px; font-size: 13px; }
   .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .shop-item { font-size: 11px; color: #ccc; line-height: 1.5; }
+  .shop-item { font-size: 11px; color: #444; line-height: 1.5; }
 
   /* RULES */
   .rules-list { display: grid; gap: 10px; }
-  .rule-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .rule-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; display: flex; gap: 12px; align-items: flex-start; box-shadow: var(--shadow); }
   .rule-icon { font-size: 24px; flex-shrink: 0; }
-  .rule-text { font-size: 13px; color: #ddd; line-height: 1.6; }
+  .rule-text { font-size: 13px; color: #333; line-height: 1.6; }
 
-  .progress-box { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 16px; margin-top: 16px; }
-  .prog-box-title { font-weight: 700; color: #60a5fa; margin-bottom: 12px; font-size: 14px; }
+  .progress-box { background: #e8f4fd; border: 1px solid #b3d9f5; border-radius: 12px; padding: 16px; margin-top: 16px; }
+  .prog-box-title { font-weight: 700; color: #1565c0; margin-bottom: 12px; font-size: 14px; }
   .prog-timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pt-item { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 10px 12px; }
-  .pt-period { font-weight: 700; color: #60a5fa; font-size: 12px; }
-  .pt-desc { color: #aaa; font-size: 12px; margin-top: 3px; }
+  .pt-item { background: rgba(255,255,255,0.7); border-radius: 8px; padding: 10px 12px; }
+  .pt-period { font-weight: 700; color: #1565c0; font-size: 12px; }
+  .pt-desc { color: #555; font-size: 12px; margin-top: 3px; }
 
-  .warn-box { background: #2a1a1a; border: 1px solid var(--red); border-radius: 12px; padding: 14px; font-size: 12px; color: #ffc9c9; line-height: 1.7; margin-top: 14px; }
+  .warn-box { background: #fff3f3; border: 1px solid #ffcdd2; border-radius: 12px; padding: 14px; font-size: 12px; color: #c62828; line-height: 1.7; margin-top: 14px; }
 
   /* PROGRESS TRACKER TAB */
   .tracker-section { margin-bottom: 24px; }
   .tracker-title { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
-  .weight-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .weight-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
   .wf-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
   .wf-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 110px; }
   .wf-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .wf-input { background: #0f0f13; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 14px; width: 100%; }
+  .wf-input { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 14px; width: 100%; }
   .wf-input:focus { outline: none; border-color: var(--red); }
   .wf-btn { background: var(--red); border: none; border-radius: 8px; padding: 9px 16px; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .wf-btn:hover { background: #c0303c; }
+  .wf-btn:hover { background: #a93226; }
 
-  .weight-log { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 10px; }
+  .weight-log { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 10px; box-shadow: var(--shadow); }
   .wl-row { display: flex; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
   .wl-row:last-child { border-bottom: none; }
   .wl-date { color: var(--muted); font-size: 11px; flex: 1; }
   .wl-kg { font-weight: 700; color: var(--text); }
   .wl-delta { font-size: 11px; margin-left: 8px; }
-  .wl-del { background: none; border: none; color: #555; cursor: pointer; font-size: 14px; margin-left: 10px; }
+  .wl-del { background: none; border: none; color: #bbb; cursor: pointer; font-size: 14px; margin-left: 10px; }
 
-  .chart-area { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px; }
+  .chart-area { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px; box-shadow: var(--shadow); }
   .chart-svg { width: 100%; height: 140px; }
 
   /* WORKOUT LOG */
-  .wlog-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .wlog-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
   .wlog-ex-list { display: grid; gap: 8px; margin-top: 10px; }
-  .wlog-ex { background: #0f0f13; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .wlog-ex { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
   .wlog-ex-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
   .wlog-sets { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
   .wlog-set { display: flex; flex-direction: column; gap: 2px; }
   .wlog-set-label { font-size: 10px; color: var(--muted); }
-  .wlog-set-input { background: var(--card); border: 1px solid #333; border-radius: 5px; padding: 4px 6px; color: var(--text); font-size: 13px; text-align: center; width: 100%; }
+  .wlog-set-input { background: var(--card); border: 1px solid var(--border); border-radius: 5px; padding: 4px 6px; color: var(--text); font-size: 13px; text-align: center; width: 100%; }
   .wlog-set-input:focus { outline: none; border-color: var(--red); }
 
   .wlog-history { margin-top: 10px; }
-  .wlog-day { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; }
+  .wlog-day { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); }
   .wlog-day-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .wlog-day-date { font-size: 12px; color: var(--muted); }
   .wlog-day-type { font-size: 12px; font-weight: 700; color: var(--red); }
   .wlog-day-exs { display: grid; gap: 4px; }
-  .wlog-day-ex { font-size: 11px; color: #ccc; }
+  .wlog-day-ex { font-size: 11px; color: #555; }
 
   /* Util */
   .hidden { display: none; }
@@ -212,13 +218,12 @@
   <div class="header-inner">
     <div class="header-eyebrow">Personalizovaný program · Pavel</div>
     <h1 class="header-title">
-      Rekomposice těla<br>
-      <span class="accent">103 → 85–90 kg</span>
-      <span class="sub"> + nárůst svalů</span>
+      my better me<br>
+      <span class="sub">Výchozí stav</span>
     </h1>
     <div class="header-stats">
-      <div class="stat-chip"><strong>183 cm / 103 kg</strong><span>Výchozí stav</span></div>
-      <div class="stat-chip"><strong>BMI 30.8</strong><span>Nadváha</span></div>
+      <div class="stat-chip"><strong>183 cm / 103 kg</strong><span>Váha</span></div>
+      <div class="stat-chip"><strong>BMI 30.8</strong><span>Index</span></div>
       <div class="stat-chip"><strong>53 let</strong><span>Věk</span></div>
       <div class="stat-chip"><strong>~2 100 kcal</strong><span>Denní cíl</span></div>
       <div class="stat-chip"><strong>180 g bílkovin</strong><span>Denní cíl</span></div>
@@ -229,7 +234,7 @@
 <!-- WEEK SELECTOR -->
 <div class="week-bar">
   <div class="week-bar-inner">
-    <span style="font-size:11px;color:#888;font-weight:600;white-space:nowrap">Týden:</span>
+    <span style="font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap">Týden:</span>
     <button class="week-btn active" onclick="setWeek(1,this)">Týden 1</button>
     <button class="week-btn" onclick="setWeek(2,this)">Týden 2</button>
     <button class="week-btn" onclick="setWeek(3,this)">Týden 3</button>
@@ -322,38 +327,30 @@
 <div id="tab-jidlo" class="hidden">
   <div class="section-title">Jídelníček – 5 jídel denně</div>
   <div class="macro-bar">
-    <div class="macro-chip" style="background:#e6394622;border:1px solid #e6394655">
-      <div class="macro-val" style="color:#e63946">~2 100</div>
+    <div class="macro-chip" style="background:#fdecea;border:1px solid #f5c6c2">
+      <div class="macro-val" style="color:#c0392b">~2 100</div>
       <div class="macro-lbl">kcal / den</div>
     </div>
-    <div class="macro-chip" style="background:#2a9d8f22;border:1px solid #2a9d8f55">
-      <div class="macro-val" style="color:#2a9d8f">~180 g</div>
+    <div class="macro-chip" style="background:#e8f5f3;border:1px solid #b2dfdb">
+      <div class="macro-val" style="color:#1a7a6e">~180 g</div>
       <div class="macro-lbl">Bílkoviny</div>
     </div>
-    <div class="macro-chip" style="background:#e9c46a22;border:1px solid #e9c46a55">
-      <div class="macro-val" style="color:#e9c46a">~160 g</div>
+    <div class="macro-chip" style="background:#fef9e7;border:1px solid #f9e4b0">
+      <div class="macro-val" style="color:#b8860b">~160 g</div>
       <div class="macro-lbl">Sacharidy</div>
     </div>
-    <div class="macro-chip" style="background:#457b9d22;border:1px solid #457b9d55">
-      <div class="macro-val" style="color:#457b9d">~55 g</div>
+    <div class="macro-chip" style="background:#e8f0f7;border:1px solid #b3cde0">
+      <div class="macro-val" style="color:#2c6b8a">~55 g</div>
       <div class="macro-lbl">Tuky</div>
     </div>
   </div>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Vyberte den v týdnu – každý den má jiné menu. Opakuje se každý týden.</p>
+  <div class="day-tabs" id="day-tabs"></div>
   <div class="meal-list" id="meal-list"></div>
-  <div class="shop-box mt16">
-    <div class="shop-title">🛒 Nákupní tipy – dostupné v ČR</div>
-    <div class="shop-grid">
-      <div class="shop-item">✅ Kuřecí prsa – Lidl, Kaufland</div>
-      <div class="shop-item">✅ Tvaroh 0–4 % – Madeta, Jihočeský</div>
-      <div class="shop-item">✅ Ovesné vločky – Semix, Natura</div>
-      <div class="shop-item">✅ Řecký jogurt – Fage, Milko</div>
-      <div class="shop-item">✅ Vejce – M-vajíčka, biofarmy</div>
-      <div class="shop-item">✅ Makrela/tuňák konzerva – Albert</div>
-      <div class="shop-item">✅ Losos mražený – Lidl, Kaufland</div>
-      <div class="shop-item">✅ Protein whey – MyProtein, Amix</div>
-      <div class="shop-item">✅ Celozrnný chléb – Lieken, žitný</div>
-      <div class="shop-item">✅ Arašídové máslo – bez cukru/oleje</div>
-    </div>
+  <div class="shop-box mt16" id="shop-box">
+    <div class="shop-title">🛒 Nákupní seznam na příští dny</div>
+    <p style="font-size:11px;color:#555;margin-bottom:8px">Nakupte 2–3 dny dopředu, abyste měli vždy po ruce správné suroviny.</p>
+    <div class="shop-grid" id="shop-grid"></div>
   </div>
 </div>
 
@@ -378,7 +375,7 @@
       </div>
     </div>
     <div class="chart-area mt8">
-      <div style="font-size:11px;color:#888;margin-bottom:6px">Graf váhy (kg)</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Graf váhy (kg)</div>
       <svg class="chart-svg" id="weight-chart" viewBox="0 0 700 140" preserveAspectRatio="none"></svg>
     </div>
     <div class="weight-log" id="weight-log">
@@ -687,45 +684,240 @@ const BASE_TRENINKY = {
 };
 
 // ============================================================
-// JÍDELNÍČEK
+// JÍDELNÍČEK – 7 různých dní (opakuje se každý týden)
 // ============================================================
-const JIDLA = [
-  {
-    cas: "7:00", nazev: "Snídaně", ikona: "☀️",
-    popis: "Ovesná kaše s proteinem",
-    ingredience: ["80 g ovesných vloček","300 ml plnotučného mléka (nebo rostlinného)","1 odměrka (30 g) proteinu nebo 200 g nízkotučného tvarohu","1 banán nebo hrst borůvek","1 lžíce chia semínek","Skořice dle chuti"],
-    makra: { kcal:540, b:40, s:65, t:12 },
-    tip: "Vločky lze připravit večer předem (overnight oats)."
-  },
-  {
-    cas: "10:30", nazev: "Svačina 1", ikona: "🥗",
-    popis: "Tvaroh s ořechy a ovocem",
-    ingredience: ["250 g nízkotučného tvarohu (Madeta, Jihočeský)","30 g vlašských nebo mandlí","1 jablko nebo 150 g jahod","Trochu medu nebo stévie"],
-    makra: { kcal:370, b:32, s:22, t:16 },
-    tip: "Tvaroh je nejlevnější a nejdostupnější zdroj bílkovin v ČR."
-  },
-  {
-    cas: "13:00", nazev: "Oběd", ikona: "🍽️",
-    popis: "Kuřecí/rybí prsa se zeleninou a přílohou",
-    ingredience: ["200 g kuřecích prsou (nebo 200 g tresky/tilapie/lososa)","150 g vařené rýže, bulguru nebo brambor","300 g zeleniny (brokolice, paprika, cuketa, mrkev)","1 lžíce olivového oleje na restování","Koření: česnek, paprika, kmín, sůl"],
-    makra: { kcal:560, b:52, s:55, t:12 },
-    tip: "Batch cooking – 3× dávka na celý týden v neděli večer."
-  },
-  {
-    cas: "16:30", nazev: "Svačina 2 / Pre-workout", ikona: "💪",
-    popis: "Vejce a celozrnný chléb nebo proteinový shake",
-    ingredience: ["Varianta A: 3 vařená vejce + 2 plátky celozrnného chleba (Lieken)","Varianta B: 1 odměrka proteinu v 300 ml vody + 1 banán","Varianta C: 200 g řeckého jogurtu + 1 lžíce arašídového másla"],
-    makra: { kcal:320, b:28, s:28, t:10 },
-    tip: "Snězte 60–90 min před tréninkem pro optimální energii."
-  },
-  {
-    cas: "19:30", nazev: "Večeře", ikona: "🌙",
-    popis: "Vysokobílkovinná večeře s nízkým obsahem sacharidů",
-    ingredience: ["200 g krůtích/kuřecích prsou nebo 2 vejce + 150 g cottage cheese","Alternativa: 200 g makrely/tuňáka/sardinek (konzerva)","Velký zeleninový salát (libovolná zelenina dle sezóny)","1 lžíce olivového oleje + citron jako dresink","Hrst baby špenátu nebo rukoly"],
-    makra: { kcal:310, b:38, s:8, t:13 },
-    tip: "Po 18:00 výrazně omezte sacharidy – přispívá k rychlejšímu spalování."
-  }
+// Struktura: JIDELNICEK[0] = Pondělí, [1] = Úterý, ... [6] = Neděle
+// Nákupní seznam je generován 2 dny dopředu (co bude potřeba za 2+ dny)
+
+const JIDELNICEK = [
+  // === PONDĚLÍ ===
+  { den: "Pondělí", zkr: "Po", jidla: [
+    { cas:"7:00", nazev:"Snídaně", ikona:"☀️", popis:"Overnight oats s tvarohem",
+      ingredience:["80 g ovesných vloček (Semix/Natura)","150 g nízkotučného tvarohu (Madeta)","200 ml mléka","1 banán","1 lžíce chia semínek","Skořice"],
+      makra:{kcal:520,b:38,s:62,t:11}, tip:"Připravte večer předem – ráno jen vyndejte z lednice." },
+    { cas:"10:30", nazev:"Svačina 1", ikona:"🍎", popis:"Tvaroh s jablkem a mandlemi",
+      ingredience:["250 g nízkotučného tvarohu","1 jablko","25 g mandlí","Trochu stévie"],
+      makra:{kcal:360,b:33,s:20,t:14}, tip:"Mandle zasytí a dodají zdravé tuky." },
+    { cas:"13:00", nazev:"Oběd", ikona:"🍽️", popis:"Kuřecí prsa s rýží a brokolicí",
+      ingredience:["200 g kuřecích prsou","150 g vařené rýže basmati","250 g brokolice","1 lžíce olivového oleje","Česnek, paprika, sůl"],
+      makra:{kcal:555,b:54,s:52,t:12}, tip:"Batch cooking: uvařte 3 porce najednou." },
+    { cas:"16:30", nazev:"Svačina 2", ikona:"💪", popis:"Proteinový shake s banánem",
+      ingredience:["1 odměrka (30 g) whey proteinu (MyProtein/Amix)","300 ml vody nebo mléka","1 banán"],
+      makra:{kcal:300,b:30,s:32,t:5}, tip:"Ideální pre-workout 60–90 min před tréninkem." },
+    { cas:"19:30", nazev:"Večeře", ikona:"🌙", popis:"Krůtí prsa se zeleninovým salátem",
+      ingredience:["200 g krůtích prsou (Kaufland)","Velký salát: ledový salát, paprika, okurka, rajče","1 lžíce olivového oleje + citron","Hrst rukoly"],
+      makra:{kcal:305,b:40,s:8,t:11}, tip:"Po 18h minimalizujte sacharidy." }
+  ]},
+
+  // === ÚTERÝ ===
+  { den: "Úterý", zkr: "Út", jidla: [
+    { cas:"7:00", nazev:"Snídaně", ikona:"☀️", popis:"Míchaná vejce s celozrnným chlebem",
+      ingredience:["3 vejce","2 plátky celozrnného chleba (Lieken)","50 g špenátu","1 lžička másla","Sůl, pepř"],
+      makra:{kcal:490,b:35,s:38,t:18}, tip:"Špenát přidejte do vajec na závěr – neztrácí vitamíny." },
+    { cas:"10:30", nazev:"Svačina 1", ikona:"🥛", popis:"Řecký jogurt s borůvkami",
+      ingredience:["250 g řeckého jogurtu (Fage 2%)","100 g borůvek (čerstvé nebo mražené)","1 lžíce medu","10 g vlašských ořechů"],
+      makra:{kcal:330,b:25,s:28,t:10}, tip:"Mražené borůvky jsou výživově stejně hodnotné jako čerstvé." },
+    { cas:"13:00", nazev:"Oběd", ikona:"🍽️", popis:"Losos s bramborem a zeleninou",
+      ingredience:["180 g lososa (mražený Lidl/Kaufland)","200 g vařených brambor","200 g mrkve + cukety na páře","1 lžíce olivového oleje","Kopr, citron"],
+      makra:{kcal:570,b:48,s:45,t:16}, tip:"Lososa připravte v troubě nebo na páře – zdravější než smažení." },
+    { cas:"16:30", nazev:"Svačina 2", ikona:"💪", popis:"3 vařená vejce s celozrnným knäckebrotem",
+      ingredience:["3 vařená vejce","3 knäckebroty celozrnné (Wasa)","1 lžička hořčice"],
+      makra:{kcal:290,b:26,s:22,t:11}, tip:"Vejce uvařte den předem – ušetříte čas ráno." },
+    { cas:"19:30", nazev:"Večeře", ikona:"🌙", popis:"Tuňák s cottage cheese a salátem",
+      ingredience:["150 g tuňáka ve vlastní šťávě (konzerva Albert)","150 g cottage cheese","Salát: rajče, okurka, cibule","Citronová šťáva, sůl"],
+      makra:{kcal:295,b:42,s:7,t:9}, tip:"Tuňák z konzervy je skvělý rychlý zdroj proteinu." }
+  ]},
+
+  // === STŘEDA ===
+  { den: "Středa", zkr: "St", jidla: [
+    { cas:"7:00", nazev:"Snídaně", ikona:"☀️", popis:"Proteinová kaše s jahodami",
+      ingredience:["70 g ovesných vloček","1 odměrka (30 g) proteinu vanilka","250 ml mléka","100 g jahod (čerstvé nebo mražené)","1 lžíce lněných semínek"],
+      makra:{kcal:510,b:42,s:58,t:10}, tip:"Lněná semínka obsahují omega-3 a podporují trávení." },
+    { cas:"10:30", nazev:"Svačina 1", ikona:"🥜", popis:"Celozrnný chléb s arašídovým máslem",
+      ingredience:["2 plátky celozrnného chleba (Lieken)","2 lžíce arašídového másla (bez přidaného cukru)","1 banán"],
+      makra:{kcal:380,b:16,s:44,t:16}, tip:"Arašídové máslo sežeňte bez přídavku oleje a cukru." },
+    { cas:"13:00", nazev:"Oběd", ikona:"🍽️", popis:"Hovězí guláš s pohankou",
+      ingredience:["180 g hovězího masa (zadní)","150 g vařené pohanky","1 cibule, 2 stroužky česneku","1 lžíce olivového oleje","Paprika, majoránka, sůl"],
+      makra:{kcal:560,b:50,s:50,t:14}, tip:"Pohanka je skvělá bezlepková alternativa s vysokým obsahem bílkovin." },
+    { cas:"16:30", nazev:"Svačina 2", ikona:"💪", popis:"Tvaroh s kakaem a ovocem",
+      ingredience:["200 g nízkotučného tvarohu","1 lžička kakaa (neslazeného)","100 g maliny","Stévie dle chuti"],
+      makra:{kcal:270,b:28,s:16,t:6}, tip:"Kakao obsahuje hořčík – důležitý pro svalovou regeneraci." },
+    { cas:"19:30", nazev:"Večeře", ikona:"🌙", popis:"Kuřecí prsa s cuketou a sýrem",
+      ingredience:["200 g kuřecích prsou","1 střední cuketa","30 g strouhaného parmezánu","1 stroužek česneku","Olivový olej, sůl, oregano"],
+      makra:{kcal:310,b:44,s:6,t:12}, tip:"Parmezán přidejte až po sejmutí z plotny." }
+  ]},
+
+  // === ČTVRTEK ===
+  { den: "Čtvrtek", zkr: "Čt", jidla: [
+    { cas:"7:00", nazev:"Snídaně", ikona:"☀️", popis:"Tvarohové palačinky (bez mouky)",
+      ingredience:["200 g nízkotučného tvarohu","2 vejce","2 lžíce ovesné mouky (rozmixované vločky)","Skořice","1 lžička kokosového oleje na smažení"],
+      makra:{kcal:480,b:40,s:30,t:16}, tip:"Palačinky bez klasické mouky – nízký glykemický index." },
+    { cas:"10:30", nazev:"Svačina 1", ikona:"🍊", popis:"Pomeranč s cottage cheese",
+      ingredience:["200 g cottage cheese (Madeta)","1 velký pomeranč","5 vlašských ořechů"],
+      makra:{kcal:310,b:28,s:22,t:10}, tip:"Vitamín C z pomeranče pomáhá vstřebávat bílkoviny." },
+    { cas:"13:00", nazev:"Oběd", ikona:"🍽️", popis:"Treska s bulgur a paprikou",
+      ingredience:["200 g filetu tresky (Lidl/mražená)","150 g vařeného bulguru","1 červená paprika","200 g špenátu","1 lžíce olivového oleje, citron"],
+      makra:{kcal:540,b:52,s:52,t:11}, tip:"Treska je levná, nízkotučná a výborně přijímá koření." },
+    { cas:"16:30", nazev:"Svačina 2", ikona:"💪", popis:"Řecký jogurt s proteinem a oříšky",
+      ingredience:["200 g řeckého jogurtu","1/2 odměrky proteinu (15 g)","20 g kešu nebo mandlí","Trochu medu"],
+      makra:{kcal:320,b:30,s:18,t:13}, tip:"Přidání proteinu do jogurtu je rychlé a chutné řešení." },
+    { cas:"19:30", nazev:"Večeře", ikona:"🌙", popis:"Sardinky s vejcem a zeleninovým salátem",
+      ingredience:["1 konzerva sardinek v olivovém oleji (Albert)","2 vařená vejce","Salát: rukola, cherry rajčata, okurka","Citron, sůl, pepř"],
+      makra:{kcal:320,b:36,s:6,t:16}, tip:"Sardinky jsou bohaté na omega-3 a vápník." }
+  ]},
+
+  // === PÁTEK ===
+  { den: "Pátek", zkr: "Pá", jidla: [
+    { cas:"7:00", nazev:"Snídaně", ikona:"☀️", popis:"Smoothie bowl s proteinem",
+      ingredience:["1 odměrka (30 g) proteinu (jahoda/vanilka)","100 g mražených malin","100 g mraženého špenátu","200 ml mléka","Topping: 30 g granoly, 1 lžíce chia"],
+      makra:{kcal:500,b:38,s:55,t:11}, tip:"Špenát ve smoothie není cítit, ale skvěle doplní minerály." },
+    { cas:"10:30", nazev:"Svačina 1", ikona:"🧀", popis:"Celozrnný knäckebrot s tvarohem a zeleninou",
+      ingredience:["3 knäckebroty celozrnné (Wasa)","150 g tvarohu","1/2 okurky nakrájené","Pažitka, sůl"],
+      makra:{kcal:300,b:26,s:28,t:6}, tip:"Tvaroh s pažitkou je klasika s výborným poměrem bílkovin." },
+    { cas:"13:00", nazev:"Oběd", ikona:"🍽️", popis:"Kuřecí wrap s avokádem a salátem",
+      ingredience:["180 g kuřecích prsou na proužky","1 celozrnná tortilla (Lidl)","1/2 avokáda","Ledový salát, rajče, paprika","1 lžíce řeckého jogurtu jako dresink"],
+      makra:{kcal:560,b:48,s:48,t:18}, tip:"Avokádo dodá zdravé tuky a skvělou texturu." },
+    { cas:"16:30", nazev:"Svačina 2", ikona:"💪", popis:"Proteinová tyčinka nebo shake",
+      ingredience:["1 proteinová tyčinka (Quest/Nutrend, min. 20 g proteinu)","nebo 1 odměrka proteinu v 300 ml vody"],
+      makra:{kcal:250,b:22,s:20,t:7}, tip:"V pátek před víkendem volte rychlou svačinu." },
+    { cas:"19:30", nazev:"Večeře", ikona:"🌙", popis:"Pečený losos se špenátem a citronem",
+      ingredience:["200 g lososa","200 g čerstvého špenátu","2 stroužky česneku","1 lžíce olivového oleje","Citron, sůl, kopr"],
+      makra:{kcal:360,b:44,s:4,t:18}, tip:"Pečte lososa 180°C / 18 minut – šťavnatý a lehce křupavý." }
+  ]},
+
+  // === SOBOTA ===
+  { den: "Sobota", zkr: "So", jidla: [
+    { cas:"8:00", nazev:"Snídaně", ikona:"☀️", popis:"Bohatá víkendová omeleta",
+      ingredience:["3 vejce + 2 bílky","50 g šunky (libová, Kaufland)","50 g špenátu","30 g sýra eidam 30%","1 lžička olivového oleje"],
+      makra:{kcal:470,b:46,s:4,t:26}, tip:"Víkend = čas na pořádnou snídani bez spěchu." },
+    { cas:"11:00", nazev:"Svačina 1", ikona:"🍓", popis:"Proteinový jogurt s granolou a ovocem",
+      ingredience:["200 g Skyr nebo proteinový jogurt (Milko Protein)","30 g domácí granoly (vločky + med + trocha oleje)","100 g jahod nebo malin","1 lžíce lněných semínek"],
+      makra:{kcal:350,b:28,s:36,t:10}, tip:"Skyr má výjimečně vysoký obsah bílkovin při nízkém obsahu tuku." },
+    { cas:"13:30", nazev:"Oběd", ikona:"🍽️", popis:"Hovězí steak s batátem a salátem",
+      ingredience:["180 g hovězího steaku (roštěná, Kaufland)","200 g batátu","Velký zelený salát s olivovým olejem","Rozmarýn, tymián, sůl"],
+      makra:{kcal:580,b:50,s:44,t:16}, tip:"Steak nechte před grilováním dojít na pokojovou teplotu." },
+    { cas:"16:00", nazev:"Svačina 2", ikona:"💪", popis:"Tvaroh s ovocem a chia",
+      ingredience:["250 g tvarohu","150 g bobulovitého ovoce (borůvky, maliny)","1 lžíce chia semínek","Stévie nebo med"],
+      makra:{kcal:320,b:32,s:22,t:8}, tip:"Chia nabobtnají v tvarohu – jezte za 15 minut pro lepší trávení." },
+    { cas:"19:00", nazev:"Večeře", ikona:"🌙", popis:"Kuřecí polévka s nudlemi (celozrnné)",
+      ingredience:["150 g kuřecích prsou","60 g celozrnných nudlí","1 mrkev, kus celeru, pór","Petrželka, bobkový list","Sůl, pepř"],
+      makra:{kcal:330,b:38,s:28,t:6}, tip:"Kuřecí vývar je skvělý pro klouby i regeneraci." }
+  ]},
+
+  // === NEDĚLE ===
+  { den: "Neděle", zkr: "Ne", jidla: [
+    { cas:"8:30", nazev:"Snídaně", ikona:"☀️", popis:"Francouzský toast (proteinový)",
+      ingredience:["3 plátky celozrnného toastového chleba","2 vejce + 50 ml mléka","Skořice","1 lžička kokosového oleje","Čerstvé ovoce jako příloha"],
+      makra:{kcal:490,b:32,s:55,t:15}, tip:"Neděle je den pro pomalejší ráno – vychutnejte si snídani." },
+    { cas:"11:00", nazev:"Svačina 1", ikona:"☕", popis:"Tvaroh s kávou a kakaem (tiramisu verze)",
+      ingredience:["250 g tvarohu","1 lžička kakaa","1 lžička instantní kávy","Stévie nebo med","10 g hořké čokolády (85%)"],
+      makra:{kcal:310,b:30,s:16,t:10}, tip:"Hořká čokoláda (85%+) je v malém množství zdravá a zasytí." },
+    { cas:"13:30", nazev:"Oběd – batch cooking", ikona:"🍽️", popis:"Kuřecí curry s rýží (připravte 3 porce na týden)",
+      ingredience:["600 g kuřecích prsou (3 porce)","450 g rýže basmati (3 porce)","1 konzerva kokosového mléka","1 konzerva rajčat","Curry, kurkuma, zázvor, česnek"],
+      makra:{kcal:560,b:52,s:55,t:13}, tip:"Toto je váš batch cooking den! Připravte 3 porce oběda na pondělí–úterý." },
+    { cas:"15:30", nazev:"Svačina 2", ikona:"💪", popis:"Proteínový shake a jablko",
+      ingredience:["1 odměrka (30 g) proteinu","300 ml vody","1 jablko"],
+      makra:{kcal:270,b:28,s:28,t:3}, tip:"Lehká svačina – zbytek kalorie šetřete na večeři." },
+    { cas:"19:00", nazev:"Večeře", ikona:"🌙", popis:"Zapečená makrela s bramborem a salátem",
+      ingredience:["200 g makrely (čerstvá nebo z pece – Albert)","150 g vařených brambor","Rajčatový salát s olivovým olejem","Cibule, citron, sůl"],
+      makra:{kcal:370,b:38,s:24,t:14}, tip:"Makrela je nejbohatší levná ryba na omega-3 mastné kyseliny." }
+  ]}
 ];
+
+// Nákupní seznam: co koupit pro daný den (2 dny dopředu)
+// Klíč = index dne pro který nakupujete (0=Po, 1=Út, ...)
+// Hodnota = seznam položek
+const NAKUPNI_SEZNAM = [
+  // Nakupujeme v SOBOTU (index 5) pro PONDĚLÍ (index 0) a ÚTERÝ (index 1)
+  // ale zobrazujeme u PÁTKU (index 4) – tj. 2+ dny předem
+  // Logika: shop pro den D zobrazuje co koupit pro den D+2 a D+3
+  { pro: "Pondělí + Úterý (nakupte v sobotu nebo pátek večer)",
+    polozky: [
+      "🥛 Tvaroh nízkotučný 2× 500 g – Madeta/Jihočeský (Lidl, Kaufland)",
+      "🍗 Kuřecí prsa 600 g – Lidl nebo Kaufland (bulk pack)",
+      "🐟 Losos mražený 400 g – Lidl/Kaufland",
+      "🥚 Vejce M 10 ks – biofarmy nebo Kaufland",
+      "🌾 Rýže basmati – pokud dochází",
+      "🥦 Brokolice 500 g – čerstvá nebo mražená",
+      "🍌 Banány 1 hrozen",
+      "🫙 Řecký jogurt 2% 500 g – Fage nebo Milko",
+    ]},
+  { pro: "Úterý + Středa (nakupte v neděli nebo pondělí)",
+    polozky: [
+      "🐟 Tuňák ve vlastní šťávě 2 konzervy – Albert, Billa",
+      "🥚 Vejce M 6 ks (doplnění)",
+      "🫐 Borůvky 200 g – čerstvé nebo mražené",
+      "🥛 Řecký jogurt 250 g",
+      "🥔 Brambory 500 g",
+      "🥕 Mrkev + cuketa",
+      "🍊 Pomeranče 4 ks",
+      "🌾 Pohanka 250 g – DM/Kaufland",
+    ]},
+  { pro: "Středa + Čtvrtek (nakupte v pondělí nebo úterý)",
+    polozky: [
+      "🐄 Hovězí zadní 400 g – Kaufland/Billa",
+      "🐟 Treska fillet mražená 400 g – Lidl",
+      "🥛 Cottage cheese 250 g – Madeta",
+      "🫙 Sardinky v olivovém oleji 1 konzerva",
+      "🫑 Červená paprika 2 ks",
+      "🌿 Čerstvý špenát 200 g",
+      "🍋 Citrony 3 ks",
+      "🌾 Bulgur 250 g",
+    ]},
+  { pro: "Čtvrtek + Pátek (nakupte v úterý nebo středu)",
+    polozky: [
+      "🥑 Avokádo 2 ks (nechte dozrát)",
+      "🫙 Proteinová tyčinka 2 ks – Quest/Nutrend (lékárna, DM)",
+      "🌯 Celozrnné tortilly – Lidl",
+      "🍓 Maliny/jahody mražené 300 g",
+      "🐟 Losos 400 g (doplnění)",
+      "🥛 Skyr nebo proteinový jogurt – Milko Protein (Albert)",
+      "🌾 Granola bez cukru nebo ovesné vločky",
+      "🧀 Eidam 30% 100 g",
+    ]},
+  { pro: "Pátek + Sobota (nakupte ve středu nebo čtvrtek)",
+    polozky: [
+      "🥩 Hovězí steak (roštěná) 400 g – Kaufland",
+      "🍠 Batát 400 g – DM, Albert, Kaufland",
+      "🥚 Vejce M 6 ks (doplnění)",
+      "🥛 Skyr 500 g nebo tvaroh",
+      "🌾 Celozrnné nudle 250 g",
+      "🫐 Borůvky + maliny 300 g (víkend)",
+      "🍗 Kuřecí prsa 300 g",
+      "🍋 Citrony (doplnění)",
+    ]},
+  { pro: "Sobota + Neděle (nakupte ve čtvrtek nebo pátek)",
+    polozky: [
+      "🍗 Kuřecí prsa 800 g (batch cooking v neděli!)",
+      "🐟 Makrela čerstvá nebo z pece 400 g – Albert",
+      "🥛 Kokosové mléko 1 konzerva (curry)",
+      "🥫 Rajčata konzerva 1 ks (curry)",
+      "🌾 Rýže basmati 500 g",
+      "🥚 Vejce M 10 ks",
+      "🍫 Hořká čokoláda 85% 1 tabulka – Lidl/DM",
+      "🧀 Sýr eidam nebo parmezán",
+    ]},
+  { pro: "Pondělí (nakupte v pátek nebo v sobotu)",
+    polozky: [
+      "🥛 Tvaroh nízkotučný 1 kg – Madeta (na celý začátek týdne)",
+      "🍗 Kuřecí/krůtí prsa 600 g",
+      "🌾 Ovesné vločky 500 g – Semix/Natura (pokud dochází)",
+      "🥚 Vejce M 10 ks",
+      "🫙 Whey protein (pokud dochází) – MyProtein, Amix",
+      "🍌 Banány 1 hrozen",
+      "🥦 Brokolice + zelenina na týden",
+      "🍞 Celozrnný chléb – Lieken nebo žitný",
+    ]},
+];
+
+// Vrátí nákupní seznam pro daný den (2 dny dopředu)
+function getNakup(dayIndex) {
+  // dayIndex: 0=Po, 1=Út, 2=St, 3=Čt, 4=Pá, 5=So, 6=Ne
+  // Nakupujeme pro den +2 a +3 (tj. seznam pro den D je co koupit 2 dny PŘED dnem D+2)
+  // Zobrazíme seznam, který říká co koupit pro den dayIndex+2 (mod 7)
+  const shopIndex = (dayIndex + 2) % 7;
+  return NAKUPNI_SEZNAM[shopIndex];
+}
 
 // ============================================================
 // STATE
@@ -733,6 +925,9 @@ const JIDLA = [
 let currentTab = 'tyden';
 let currentWeek = 1;
 let currentTrenink = 'A';
+let currentDay = new Date().getDay(); // 0=Ne,1=Po,...6=So – přepočítáme na náš index
+// Převod: JS neděle=0 → náš index 6, Po=1→0, Út=2→1,...So=6→5
+let currentMealDay = ((new Date().getDay() + 6) % 7); // 0=Po, 1=Út, ..., 6=Ne
 let openExercise = null;
 let openMeal = null;
 let weightData = JSON.parse(localStorage.getItem('weightData') || '[]');
@@ -751,7 +946,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderWeekProgHighlight();
   renderTreninkyTabs();
   renderTrenink();
+  renderDayTabs();
   renderMeals();
+  renderShop();
   renderWeightLog();
   renderWeightChart();
   renderWorkoutLog();
@@ -913,11 +1110,56 @@ function toggleEx(i) {
 }
 
 // ============================================================
-// JÍDELNÍČEK
+// JÍDELNÍČEK – denní výběr
 // ============================================================
+function renderDayTabs() {
+  const cont = document.getElementById('day-tabs');
+  cont.innerHTML = JIDELNICEK.map((d, i) => `
+    <button class="day-tab ${i === currentMealDay ? 'active' : ''}" onclick="setMealDay(${i})">${d.zkr}</button>
+  `).join('');
+}
+
+function setMealDay(i) {
+  currentMealDay = i;
+  renderDayTabs();
+  renderMeals();
+  renderShop();
+}
+
 function renderMeals() {
+  const dayData = JIDELNICEK[currentMealDay];
   const list = document.getElementById('meal-list');
-  list.innerHTML = JIDLA.map((j, i) => `
+
+  // Celková makra pro daný den
+  const totalKcal = dayData.jidla.reduce((s, j) => s + j.makra.kcal, 0);
+  const totalB = dayData.jidla.reduce((s, j) => s + j.makra.b, 0);
+  const totalS = dayData.jidla.reduce((s, j) => s + j.makra.s, 0);
+  const totalT = dayData.jidla.reduce((s, j) => s + j.makra.t, 0);
+
+  // Aktualizuj makro bary pro daný den
+  const macroBar = document.querySelector('.macro-bar');
+  if (macroBar) {
+    macroBar.innerHTML = `
+      <div class="macro-chip" style="background:#fdecea;border:1px solid #f5c6c2">
+        <div class="macro-val" style="color:#c0392b">${totalKcal}</div>
+        <div class="macro-lbl">kcal / den</div>
+      </div>
+      <div class="macro-chip" style="background:#e8f5f3;border:1px solid #b2dfdb">
+        <div class="macro-val" style="color:#1a7a6e">${totalB} g</div>
+        <div class="macro-lbl">Bílkoviny</div>
+      </div>
+      <div class="macro-chip" style="background:#fef9e7;border:1px solid #f9e4b0">
+        <div class="macro-val" style="color:#b8860b">${totalS} g</div>
+        <div class="macro-lbl">Sacharidy</div>
+      </div>
+      <div class="macro-chip" style="background:#e8f0f7;border:1px solid #b3cde0">
+        <div class="macro-val" style="color:#2c6b8a">${totalT} g</div>
+        <div class="macro-lbl">Tuky</div>
+      </div>
+    `;
+  }
+
+  list.innerHTML = dayData.jidla.map((j, i) => `
     <div class="meal-card">
       <div class="meal-head" onclick="toggleMeal(${i})">
         <div class="meal-icon">${j.ikona}</div>
@@ -929,9 +1171,9 @@ function renderMeals() {
           <div class="meal-desc">${j.popis}</div>
         </div>
         <div class="meal-badges">
-          <div class="badge" style="background:#e6394622;color:#e63946;border:1px solid #e6394644">${j.makra.kcal} kcal</div>
-          <div class="badge" style="background:#2a9d8f22;color:#2a9d8f;border:1px solid #2a9d8f44">${j.makra.b}g B</div>
-          <div class="badge" style="background:#e9c46a22;color:#e9c46a;border:1px solid #e9c46a44">${j.makra.s}g S</div>
+          <div class="badge" style="background:#fdecea;color:#c0392b;border:1px solid #f5c6c2">${j.makra.kcal} kcal</div>
+          <div class="badge" style="background:#e8f5f3;color:#1a7a6e;border:1px solid #b2dfdb">${j.makra.b}g B</div>
+          <div class="badge" style="background:#fef9e7;color:#b8860b;border:1px solid #f9e4b0">${j.makra.s}g S</div>
         </div>
         <div class="meal-chevron" id="mchev-${i}">▼</div>
       </div>
@@ -940,11 +1182,11 @@ function renderMeals() {
         <ul class="ing-list">
           ${j.ingredience.map(ing => `<li>${ing}</li>`).join('')}
         </ul>
-        <div style="margin-top:10px;font-size:11px;color:#888;display:flex;gap:12px;flex-wrap:wrap">
-          <span>🔥 <strong style="color:#e63946">${j.makra.kcal} kcal</strong></span>
-          <span>🥩 <strong style="color:#2a9d8f">${j.makra.b}g bílkoviny</strong></span>
-          <span>🌾 <strong style="color:#e9c46a">${j.makra.s}g sacharidy</strong></span>
-          <span>🫒 <strong style="color:#457b9d">${j.makra.t}g tuky</strong></span>
+        <div style="margin-top:10px;font-size:11px;color:#666;display:flex;gap:12px;flex-wrap:wrap">
+          <span>🔥 <strong style="color:#c0392b">${j.makra.kcal} kcal</strong></span>
+          <span>🥩 <strong style="color:#1a7a6e">${j.makra.b}g bílkoviny</strong></span>
+          <span>🌾 <strong style="color:#b8860b">${j.makra.s}g sacharidy</strong></span>
+          <span>🫒 <strong style="color:#2c6b8a">${j.makra.t}g tuky</strong></span>
         </div>
         ${j.tip ? `<div class="tip-box">💡 ${j.tip}</div>` : ''}
       </div>
@@ -959,6 +1201,16 @@ function toggleMeal(i) {
   document.querySelectorAll('[id^="meal-body-"]').forEach(el => el.style.display = 'none');
   document.querySelectorAll('[id^="mchev-"]').forEach(el => el.textContent = '▼');
   if (!open) { body.style.display = 'block'; chev.textContent = '▲'; }
+}
+
+function renderShop() {
+  const nakup = getNakup(currentMealDay);
+  const grid = document.getElementById('shop-grid');
+  const title = document.querySelector('#shop-box .shop-title');
+  if (title) title.textContent = `🛒 Nakupte brzy – pro ${nakup.pro}`;
+  if (grid) {
+    grid.innerHTML = nakup.polozky.map(p => `<div class="shop-item">${p}</div>`).join('');
+  }
 }
 
 // ============================================================
@@ -1015,7 +1267,7 @@ function renderWeightLog() {
 function renderWeightChart() {
   const svg = document.getElementById('weight-chart');
   if (weightData.length < 2) {
-    svg.innerHTML = '<text x="350" y="75" text-anchor="middle" fill="#555" font-size="14">Přidejte alespoň 2 záznamy pro zobrazení grafu</text>';
+    svg.innerHTML = '<text x="350" y="75" text-anchor="middle" fill="#aaa" font-size="14">Přidejte alespoň 2 záznamy pro zobrazení grafu</text>';
     return;
   }
   const W = 700, H = 140, PAD = 30;
@@ -1043,7 +1295,7 @@ function renderWeightChart() {
     <path d="${pathD}" fill="none" stroke="#e63946" stroke-width="2.5" stroke-linejoin="round"/>
     ${pts.map((p, i) => `
       <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#e63946"/>
-      <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" fill="#e8e8e8" font-size="9">${weightData[i].kg}</text>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" fill="#333" font-size="9">${weightData[i].kg}</text>
     `).join('')}
   `;
 }
